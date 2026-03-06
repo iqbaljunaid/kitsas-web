@@ -1,0 +1,50 @@
+/**
+ * TositeOtsikko — tositteen otsikkokenttien lomake
+ */
+import { useKirjausStore } from "../../stores/kirjausStore.js";
+
+export function TositeOtsikko() {
+  const { tosite, paivitaKentta } = useKirjausStore();
+
+  if (!tosite) return null;
+
+  return (
+    <div className="bg-white px-4 py-3 grid grid-cols-4 gap-4 border-b">
+      {/* Päivämäärä */}
+      <div>
+        <label className="block text-xs text-gray-500 mb-1">Date</label>
+        <input
+          type="date"
+          value={tosite.pvm}
+          onChange={(e) => paivitaKentta("pvm", e.target.value)}
+          className="w-full border rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+        />
+      </div>
+
+      {/* Otsikko */}
+      <div className="col-span-2">
+        <label className="block text-xs text-gray-500 mb-1">Heading</label>
+        <input
+          type="text"
+          value={tosite.otsikko ?? ""}
+          onChange={(e) => paivitaKentta("otsikko", e.target.value)}
+          placeholder="Voucher heading"
+          className="w-full border rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+        />
+      </div>
+
+      {/* Sarja */}
+      <div>
+        <label className="block text-xs text-gray-500 mb-1">Series</label>
+        <input
+          type="text"
+          value={tosite.sarja ?? ""}
+          onChange={(e) => paivitaKentta("sarja", e.target.value)}
+          placeholder="e.g. A"
+          maxLength={10}
+          className="w-full border rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+        />
+      </div>
+    </div>
+  );
+}

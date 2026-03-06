@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+  }
+
+  /* Taulukkotyyli kirjanpidolle */
+  .euro-input {
+    @apply text-right font-mono;
+  }
+
+  /* Tasapaino-indikaattori */
+  .tasapaino-ok {
+    @apply text-green-700 font-medium;
+  }
+  .tasapaino-virhe {
+    @apply text-red-600 font-medium;
+  }
+}

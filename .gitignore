@@ -205,3 +205,14 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+node_modules/
+dist/
+.turbo/
+.env
+.env.local
+*.env
+build/
+.next/
+coverage/
+*.tsbuildinfo
+

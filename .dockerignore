@@ -1,0 +1,22 @@
+**/.git
+**/.gitignore
+**/node_modules
+**/dist
+**/.turbo
+**/.env
+**/.env.*
+**/*.env
+**/coverage
+**/*.tsbuildinfo
+**/build
+**/.next
+
+# Editor / OS
+**/.vscode
+**/.idea
+**/*.DS_Store
+**/Thumbs.db
+
+# Docker files themselves (avoid recursive context)
+docker-compose*.yml
+**/Dockerfile

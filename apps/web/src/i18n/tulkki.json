@@ -1,0 +1,1559 @@
+{
+    "suomi": {
+        "sv": "finska",
+        "en": "Finnish"
+    },
+    "ruotsi": {
+        "sv": "svenska",
+        "en": "Swedish"
+    },
+    "englanti": {
+        "sv": "engelska",
+        "en": "English"
+    },
+    "Kotipaikka": {
+        "sv": "Hemort",
+        "en": "Domicile"
+    },
+    "HARJOITUS": {
+        "sv": "ÖVNING",
+        "en": "TRIAL"
+    },
+    "PÄIVÄKIRJA": {
+        "sv": "DAGBOK",
+        "en": "JOURNAL"
+    },
+    "Päiväkirja": {
+        "sv": "Dagbok",
+        "en": "Journal"
+    },
+    "Pvm": {
+        "sv": "Datum",
+        "en": "Date"
+    },
+    "Tosite": {
+        "sv": "Verif.",
+        "en": "Vouch."
+    },
+    "Tili": {
+        "sv": "Konto",
+        "en": "Account"
+    },
+    "tili_puuttuu": {
+        "fi": "(Ei tiliöity)",
+        "sv": "(Inte redovisas)",
+        "en": "(Not accounted)"
+    },
+    "Kohdennus": {
+        "sv": "Hänförs till",
+        "en": "Allocation"
+    },
+    "Yhteensä": {
+        "sv": "Totalt",
+        "en": "Total"
+    },
+    "Selite": {
+        "sv": "Beskrivning",
+        "en": "Description"
+    },
+    "Sivu %1": {
+        "sv": "Sidan %1",
+        "en": "Page %1"
+    },
+    "Kredit €": {
+        "en": "Credit €"
+    },
+    "Saldo €": {
+        "en": "Balance €"
+    },
+    "PÄÄKIRJA": {
+        "sv": "HUVUDBOK",
+        "en": "GENERAL LEDGER"
+    },
+    "Pääkirja": {
+        "sv": "Huvudbok",
+        "en": "General ledger"
+    },
+    "PÄÄKIRJAN OTE": {
+        "sv": "HUVUDBOKUTDRAG",
+        "en": "EXTRACT FROM GENERAL LEDGER"
+    },
+    "Budjetti": {
+        "sv": "Budget",
+        "en": "Budget"
+    },
+    "Toteutunut": {
+        "sv": "Förverkligad",
+        "en": "Actualised"
+    },
+    "Budjettiero €": {
+        "sv": "Budgetskillnad €",
+        "en": "Difference €"
+    },
+    "Toteutunut %": {
+        "sv": "Förverkligad %",
+        "en": "Realized %"
+    },
+    "Kustannuspaikat": {
+        "sv": "Konstnadsställen",
+        "en": "Cost pools"
+    },
+    "Projektit": {
+        "sv": "Projekt",
+        "en": "Projects"
+    },
+    "Asiakas/Toimittaja": {
+        "sv": "Kund/Leverantör",
+        "en": "Customer/Supplier"
+    },
+    "TOSITELUETTELO": {
+        "sv": "VERIFIKATLISTA",
+        "en": "VOUCHER LIST"
+    },
+    "Tositeluettelo": {
+        "sv": "Verifikatlista",
+        "en": "Voucher list"
+    },
+    "Otsikko": {
+        "sv": "Rubrik",
+        "en": "Heading"
+    },
+    "Liitteitä": {
+        "sv": "Bilagor",
+        "en": "Attachm."
+    },
+    "Summa €": {
+        "sv": "Totalt €",
+        "en": "Total €"
+    },
+    "Tilin numero": {
+        "sv": "Kontonummer",
+        "en": "Account number"
+    },
+    "Tilin nimi": {
+        "sv": "Kontonamn",
+        "en": "Account name"
+    },
+    "TILILUETTELO": {
+        "sv": "KONTOPLAN",
+        "en": "SPECIFICATION OF ACCOUNTS"
+    },
+    "Tililuettelo": {
+        "sv": "Kontoplan",
+        "en": "Specification of accounts"
+    },
+    "Tilin tyyppi": {
+        "sv": "Kontotyp",
+        "en": "Type"
+    },
+    "Saldo %1": {
+        "en": "Balance %1"
+    },
+    "Kirjausohjeet": {
+        "sv": "Instructoner",
+        "en": "Instructions"
+    },
+    "Meno": {
+        "sv": "Utgift",
+        "en": "Outcome"
+    },
+    "Tulo": {
+        "sv": "Intäkt",
+        "en": "Income"
+    },
+    "Kululasku": {
+        "sv": "Kostnadsräkning",
+        "en": "Bill of costs"
+    },
+    "Saapunut verkkolasku": {
+        "sv": "Inkomst nätfaktura",
+        "en": "Incoming online invoice"
+    },
+    "Myyntilasku": {
+        "sv": "Fölsäljningsfaktura",
+        "en": "Sales invoice"
+    },
+    "Hyvityslasku": {
+        "sv": "Kreditnota",
+        "en": "Credit note"
+    },
+    "Maksumuistutus": {
+        "sv": "Betalningspåminnelse",
+        "en": "Payment reminder"
+    },
+    "Siirto": {
+        "sv": "Överföring",
+        "en": "Transfer"
+    },
+    "Tiliote": {
+        "sv": "Kontoutdrag",
+        "en": "Bank statement"
+    },
+    "Palkka": {
+        "sv": "Lön",
+        "en": "Salary"
+    },
+    "Muistio": {
+        "sv": "Memorial",
+        "en": "Memo"
+    },
+    "Liitetieto": {
+        "sv": "Not",
+        "en": "Attachment"
+    },
+    "Tuonti": {
+        "sv": "Import",
+        "en": "Import"
+    },
+    "Muu": {
+        "sv": "Annan",
+        "en": "Other"
+    },
+    "Tilinavaus": {
+        "sv": "Öppnande av konto",
+        "en": "Opening of an account"
+    },
+    "Alv-laskelma": {
+        "sv": "Moms-beräkning",
+        "en": "VAT calculation"
+    },
+    "Poistolaskelma": {
+        "sv": "Avskrivningsberäkning",
+        "en": "Depreciation allowance calculation"
+    },
+    "Jaksotus": {
+        "sv": "Periodindelning",
+        "en": "Periodization"
+    },
+    "Tulovero": {
+        "sv": "Inkomstskatt",
+        "en": "Income tax"
+    },
+    "TASE-ERITTELY": {
+        "sv": "SPECIFICATION TILL BALANSRÄKNINGEN",
+        "en": "BALANCE SHEET BREAKDOWN"
+    },
+    "Tase-erittely": {
+        "sv": "Specification till balansräkningen",
+        "en": "Balance sheet breakdown"
+    },
+    "VASTAAVAA": {
+        "sv": "AKTIVA",
+        "en": "ASSETS"
+    },
+    "VASTATTAVAA": {
+        "sv": "PASSIVA",
+        "en": "LIABILITIES"
+    },
+    "VASTAAVAA YHTEENSÄ": {
+        "sv": "AKTIVA TOTALT",
+        "en": "ASSETS TOTAL"
+    },
+    "VASTATTAVAA YHTEENSÄ": {
+        "sv": "PASSIVA TOTALT",
+        "en": "LIABILITIES TOTAL"
+    },
+    "Lisäykset/vähennykset %1 saakka": {
+        "sv": "Ökningar/avdrag upp till %1",
+        "en": "Additions/reductions until %1"
+    },
+    "Jäljellä %1": {
+        "sv": "Återstående %1",
+        "en": "Remaining %1"
+    },
+    "Loppusaldo %1": {
+        "sv": "Utgående saldo %1",
+        "en": "Ending balance %1"
+    },
+    "Alkusaldo %1": {
+        "sv": "Ingående saldo %1",
+        "en": "Beginning balance"
+    },
+    "Erittelemättömät": {
+        "sv": "Ospecificerade",
+        "en": "Unspecified"
+    },
+    "Tilin %1 loppusaldo": {
+        "sv": "Utgående saldo på kontot %1",
+        "en": "End balance of account %1"
+    },
+    "AVOIMET MYYNTILASKUT": {
+        "sv": "ÖPPNA KUNDFAKTUROR",
+        "en": "OPEN SALES INVOICES"
+    },
+    "Avoimet myyntilaskut": {
+        "sv": "Öppna kundfakturor",
+        "en": "Open sales invoices"
+    },
+    "MYYNTILASKUT": {
+        "sv": "KUNDFAKTUROR",
+        "en": "SALES INVOICES"
+    },
+    "AVOIMET OSTOLASKUT": {
+        "sv": "ÖPPNA INKÖPSFAKTUROR",
+        "en": "OPEN PURCHASE INVOICES"
+    },
+    "Avoimet ostolaskut": {
+        "sv": "Öppna inköpsfakturor",
+        "en": "Open purchase invoices"
+    },
+    "OSTOLASKUT": {
+        "sv": "INKÖPSFAKTUROR",
+        "en": "PURCHASE INVOICES"
+    },
+    "Numero": {
+        "sv": "Nummer",
+        "en": "Number"
+    },
+    "Laskupvm": {
+        "sv": "Fakturadag",
+        "en": "Invoice date"
+    },
+    "Eräpvm": {
+        "sv": "Förfallogdag",
+        "en": "Due date"
+    },
+    "Maksamatta": {
+        "sv": "Obetald",
+        "en": "Unpaid"
+    },
+    "Päivämäärä": {
+        "sv": "Datum",
+        "en": "Date"
+    },
+    "Asiakas": {
+        "sv": "Kund",
+        "en": "Customer"
+    },
+    "Toimittaja": {
+        "sv": "Leverantör",
+        "en": "Supplier"
+    },
+    "Viite": {
+        "sv": "Referens",
+        "en": "Reference"
+    },
+    "Tuote": {
+        "sv": "Produkt",
+        "en": "Product"
+    },
+    "myynti kpl": {
+        "sv": "försäljning st",
+        "en": "sales pcs"
+    },
+    "keskim. á netto": {
+        "sv": "genomsn á netto",
+        "en": "average á net"
+    },
+    "keskim. á brutto": {
+        "sv": "genomsn á brutto",
+        "en": "average á gross"
+    },
+    "netto yht": {
+        "sv": "totalt netto",
+        "en": "total net"
+    },
+    "brutto yht": {
+        "sv": "totalt brutto",
+        "en": "totalt gross"
+    },
+    "MYYNTI": {
+        "sv": "FÖRSÄLJNING",
+        "en": "SALES"
+    },
+    "Muu myynti": {
+        "sv": "Annan försäljing",
+        "en": "Other sales"
+    },
+    "ARVONLISÄVEROLASKELMA": {
+        "sv": "MOMSBERÄKNING",
+        "en": "VAT CALCULATION"
+    },
+    "Arvonlisäveroilmoituksen tiedot": {
+        "sv": "Information om momsdeklaration",
+        "en": "VAT return information"
+    },
+    "Maksuperusteinen arvonlisävero": {
+        "sv": "Uppskjuten moms",
+        "en": "Cash-based VAT"
+    },
+    "Suoritettava %1%:n vero kotimaan myynnistä": {
+        "sv": "Skatt på inhemsk försäljning enligt skattesatserna moms %1 %",
+        "en": "Tax on domestic sales at %1%"
+    },
+    "Vero tavaroiden maahantuonnista EU:n ulkopuolelta": {
+        "sv": "Moms på varuinköp från områden utanför EU",
+        "en": "Tax on imports of goods from outside the EU"
+    },
+    "Vero tavaraostoista muista EU-maista": {
+        "sv": "Moms på varuinköp från andra EU-länder",
+        "en": "Tax on goods purchases from other EU countries"
+    },
+    "Vero palveluostoista muista EU-maista": {
+        "sv": "Moms på inköp av tjänster från andra EU-länder",
+        "en": "Tax on service purchases from other EU countries"
+    },
+    "Verokauden vähennettävä vero": {
+        "sv": "Moms som ska dras av för skatteperiod",
+        "en": "Deductible tax for the tax period"
+    },
+    "Maksettava vero / Palautukseen oikeuttava vero": {
+        "sv": "Moms att betala / Moms som berättingar till återbäring",
+        "en": "Tax payable / Tax refundable"
+    },
+    "0-verokannan alainen liikevaihto": {
+        "sv": "Omsättning enligt 0-skattesats",
+        "en": "Turnover subject to 0% tax rate"
+    },
+    "Tavaroiden maahantuonnit EU:n ulkopuolelta": {
+        "sv": "Import av varor från områden utanför EU",
+        "en": "Imports of goods from outside the EU"
+    },
+    "Palveluostot EU:n ulkopuolelta ": {
+        "sv": "Inköp av tjänster från områden untanför EU",
+        "en": "Service purchases from outside the EU"
+    },
+    "Tavaroiden myynnit muihin EU-maihin": {
+        "sv": "Varuförsäljningar till andra EU-länder",
+        "en": "Sales of goods to other EU countries"
+    },
+    "Palveluiden myynnit muihin EU-maihin": {
+        "sv": "Försäljning av tjänster till andra EU-länder",
+        "en": "Sales of services to other EU countries"
+    },
+    "Tavaraostot muista EU-maista": {
+        "sv": "Varuinköp från andra EU-länder",
+        "en": "Goods purchases from other EU countries"
+    },
+    "Palveluostot muista EU-maista": {
+        "sv": "Inköp av tjänster från andra EU-länder",
+        "en": "Service purchases from other EU countries"
+    },
+    "Rakentamispalveluiden ja metalliromun myynnit": {
+        "sv": "Försäljningar av byggtjänster och metallskrot",
+        "en": "Sales of construction services and scrap metal"
+    },
+    "Rakentamispalveluiden ja metalliromun ostot": {
+        "sv": "Inköp av byggtjänster och metallskrot",
+        "en": "Purchases of construction services and scrap metal"
+    },
+    "Alarajahuojennukseen oikeuttava liikevaihto": {
+        "sv": "Omsättning som berättigar till lättnad vid den nedre gränsen",
+        "en": "Turnover qualifying for lower limit relief"
+    },
+    "Alarajahuojennukseen oikeuttava vero": {
+        "sv": "Skatt som berättigar till lättnad vid den nedre gränsen",
+        "en": "Tax qualifying for lower limit relief"
+    },
+    "Alarajahuojennuksen määrä": {
+        "sv": "Beloppet av lättnad vid den nedre gränsen",
+        "en": "Amount of lower limit relief"
+    },
+    "Ei oikeutta alarajahuojennukseen": {
+        "sv": "Ingen rätt till lättnad vid den nedre gränsen",
+        "en": "No right to lower limit relief"
+    },
+    "Arvonlisävero %1 - %2": {
+        "sv": "Medvärdesskatt %1 - %2",
+        "en": "VAT %1 - %2"
+    },
+    "Tilinpäätös": {
+        "sv": "Bokslut",
+        "en": "Financial statements"
+    },
+    "Y-tunnus": {
+        "sv": "FO-nummer",
+        "en": "Business ID"
+    },
+    "Kirjanpitoaineisto": {
+        "sv": "Bokföringsmaterial",
+        "en": "Accounting material"
+    },
+    "Veroton": {
+        "sv": "Skattefri",
+        "en": "Tax-exempt"
+    },
+    "Verollinen myynti (netto)": {
+        "sv": "Skattebelagd försäljning (netto)",
+        "en": "Taxable sales (net)"
+    },
+    "Verollinen osto (netto)": {
+        "sv": "Skattebelagd inköp (netto)",
+        "en": "Taxable purchase (net)"
+    },
+    "Verollinen myynti (maksuperusteinen alv)": {
+        "sv": "Skattebelagd försäljning (avgiftsbestämd moms)",
+        "en": "Taxable sales (cash-based VAT)"
+    },
+    "Verollinen osto (maksuperusteinen alv)": {
+        "sv": "Skattebelagd inköp (avgiftsbestämd moms)",
+        "en": "Taxable purchase (cash-based VAT)"
+    },
+    "Ennakkolasku (myynti)": {
+        "sv": "Förhandsfaktura (försäljning)",
+        "en": "Advance invoice (sales)"
+    },
+    "Verollinen myynti (brutto)": {
+        "sv": "Skattebelagd försäljning (brutto)",
+        "en": "Taxable sales (gross)"
+    },
+    "Verollinen osto (brutto)": {
+        "sv": "Skattebelagd inköp (brutto)",
+        "en": "Taxable purchase (gross)"
+    },
+    "Nollaverokannan alainen myynti": {
+        "sv": "Noll skattesats försäljning",
+        "en": "Sales subject to zero VAT rate"
+    },
+    "Voittomarginaalijärjestelmä, myynti": {
+        "sv": "Vinstmarginalsystem, försäljning",
+        "en": "Margin scheme, sales"
+    },
+    "Voittomarginaalijärjestelmä, osto": {
+        "sv": "Vinstmarginalsystem, inköp",
+        "en": "Margin scheme, purchase"
+    },
+    "Tavaroiden yhteisömyynti": {
+        "sv": "Varuförsäljningar till andra EU-länder",
+        "en": "Intra-community supply of goods"
+    },
+    "Palveluiden yhteisömyynti": {
+        "sv": "Försäljning av tjänster till andra EU-länder",
+        "en": "Intra-community supply of services"
+    },
+    "Tavaroiden yhteisöhankinnat": {
+        "sv": "Varuinköp från andra EU-länder",
+        "en": "Intra-community acquisition of goods"
+    },
+    "Palveluiden yhteisöhankinnat": {
+        "sv": "Inköp av tjänster från andra EU-länder",
+        "en": "Intra-community acquisition of services"
+    },
+    "Tavaroiden maahantuonti EU:n ulkopuolelta": {
+        "sv": "Import av varor från områden utanför EU",
+        "en": "Import of goods from outside the EU"
+    },
+    "Tavaroiden maahantuonti, veron kirjaus": {
+        "sv": "Import av varor, inskriftning av skatt",
+        "en": "Import of goods, tax entry"
+    },
+    "Rakennuspalveluiden myynti": {
+        "sv": "Försäljningar av byggtjänster ",
+        "en": "Sales of construction services"
+    },
+    "Rakentamispalveluiden osto": {
+        "sv": "Inköp av byggtjänster",
+        "en": "Purchase of construction services"
+    },
+    "Maksettavan arvonlisäveron tilitys": {
+        "sv": "Utförande av merdvärdesskatt",
+        "en": "Remittance of VAT payable"
+    },
+    "Tekninen kirjaus": {
+        "sv": "Teknisk bokföring",
+        "en": "Technical entry"
+    },
+    "Vähennyskelvottoman oston veron osuus": {
+        "sv": "Andel av skatten på icke avdragsgilla köp ",
+        "en": "Tax portion of non-deductible purchase"
+    },
+    "VERON MÄÄRÄ %1": {
+        "sv": "BELOPPET AV SKATTEN %1",
+        "en": "TAX AMOUNT %1"
+    },
+    "VÄHENNYKSEN MÄÄRÄ %1": {
+        "sv": "BELOPPET AV AVDRAG %1",
+        "en": "DEDUCTION AMOUNT %1"
+    },
+    "KOHDENTAMATON MAKSUPERUSTEINEN %1": {
+        "sv": "OFÖRDELADE AVGIFTSBESTÄMD MOMS %1",
+        "en": "UNALLOCATED CASH-BASED %1"
+    },
+    "Erittely": {
+        "sv": "Specification",
+        "en": "Breakdown"
+    },
+    "Aiempi alijäämä": {
+        "sv": "Tidagare underskott",
+        "en": "Previous deficit"
+    },
+    "Marginaali": {
+        "sv": "Marginal",
+        "en": "Margin"
+    },
+    "Alijäämä": {
+        "sv": "Underskott",
+        "en": "Deficit"
+    },
+    "Vero": {
+        "sv": "Skatt",
+        "en": "Tax"
+    },
+    "TILINPÄÄTÖSJAKSOTUKSET": {
+        "sv": "PERIODINDELNINGAR",
+        "en": "YEAR-END PERIODIZATIONS"
+    },
+    "Jaksotukset yhteensä": {
+        "sv": "Periodindelningar totalt",
+        "en": "Periodizations total"
+    },
+    "Verosaamiseksi kirjattava negatiivinen verovelka": {
+        "sv": "Negativ skatteskuld som ska bokföras som skattefordran",
+        "en": "Negative tax liability to be recorded as tax receivable"
+    },
+    "Tilinavauksen jaksotuskirjaukset": {
+        "sv": "Periodiska poster i kontot öppnande",
+        "en": "Opening balance periodization entries"
+    },
+    "Tilinpäätösjaksotukset": {
+        "sv": "Periodiska poster i bokslutet",
+        "en": "Year-end periodizations"
+    },
+    "Suunnitelman mukaiset poistot %1": {
+        "sv": "Avskrivningar enligt plan",
+        "en": "Planned depreciation %1"
+    },
+    "Tasaeräpoisto %1": {
+        "sv": "Avskrivning med jämna rater %1",
+        "en": "Straight-line depreciation %1"
+    },
+    "Menojäännöspoisto %1": {
+        "sv": "Restvärdesavskrivning %1",
+        "en": "Declining balance depreciation %1"
+    },
+    "Tili/Pvm": {
+        "sv": "Konto/Datum",
+        "en": "Account/Date"
+    },
+    "Nimike/Kohdennus": {
+        "sv": "Position/Konstnandsställe",
+        "en": "Item/Allocation"
+    },
+    "Saldo ennen": {
+        "sv": "Saldo före",
+        "en": "Balance before"
+    },
+    "Sääntö": {
+        "sv": "Regel",
+        "en": "Rule"
+    },
+    "Poisto": {
+        "sv": "Avskrivning",
+        "en": "Depreciation"
+    },
+    "Saldo jälkeen": {
+        "sv": "Saldo efter",
+        "en": "Balance after"
+    },
+    "%1 v": {
+        "sv": "%1 år",
+        "en": "%1 yr"
+    },
+    "%1 kpl": {
+        "sv": "%1 st",
+        "en": "%1 pcs"
+    },
+    "Tämä kirjanpidon sähköinen arkisto on luotu %1 <a href=https://kitsas.fi>Kitsas-ohjelman</a> versiolla %2": {
+        "sv": "Detta elektroniska arkiv för redovisning skapades %1 med version %2 av Kitsas-programmet",
+        "en": "This electronic accounting archive was created %1 with version %2 of the Kitsas software"
+    },
+    "Arkiston muuttumattomuus voidaan valvoa sha256-tiivisteellä": {
+        "sv": "Arkivets oändlighet kan övervakas med en sha256 sigill",
+        "en": "Archive integrity can be verified with a sha256 hash"
+    },
+    "Kirjanpito on vielä keskeneräinen.": {
+        "sv": "Redovisningen är fortfarande oavslutad.",
+        "en": "Accounting is still in progress."
+    },
+    "Kirjanpito arkistoitu": {
+        "sv": "Bokföring arkiverad",
+        "en": "Accounting archived"
+    },
+    "Kirjanpitoarkisto": {
+        "sv": "Bokföringarkiv",
+        "en": "Accounting archive"
+    },
+    "Kirjanpito": {
+        "sv": "Bokföring",
+        "en": "Accounting"
+    },
+    "Raportit": {
+        "sv": "Rapporter",
+        "en": "Reports"
+    },
+    "Laskut ja myynti": {
+        "sv": "Räkningar och försäljning",
+        "en": "Invoices and sales"
+    },
+    "Myydyt tuotteet": {
+        "sv": "Sålda produkter",
+        "en": "Sold products"
+    },
+    "Edellinen": {
+        "sv": "Föregående",
+        "en": "Previous"
+    },
+    "Seuraava": {
+        "sv": "Följande",
+        "en": "Next"
+    },
+    "Laskun numero": {
+        "sv": "Faktura nummer",
+        "en": "Invoice number"
+    },
+    "Tositteen täydet tiedot": {
+        "sv": "Fullständig information om verifikatet",
+        "en": "Full voucher details"
+    },
+    "Kirjanpidossa": {
+        "sv": "Redovisad",
+        "en": "Accounted"
+    },
+    "Luonnos": {
+        "sv": "Utkast",
+        "en": "Draft"
+    },
+    "Alv": {
+        "sv": "Moms",
+        "en": "Vat"
+    },
+    "Hylätty": {
+        "sv": "Avslagen",
+        "en": "Rejected"
+    },
+    "Saapunut": {
+        "sv": "Anlände",
+        "en": "Received"
+    },
+    "Tarkastettu": {
+        "sv": "Granskad",
+        "en": "Checked"
+    },
+    "Hyväksytty": {
+        "sv": "Godkänd",
+        "en": "Approved"
+    },
+    "Valmis": {
+        "sv": "Färdig",
+        "en": "Ready"
+    },
+    "Lähetetään": {
+        "sv": "Överförs",
+        "en": "In progress"
+    },
+    "Lähetetty": {
+        "sv": "Skeppas",
+        "en": "Send"
+    },
+    "Muistutettu": {
+        "sv": "Påminde",
+        "en": "Recalled"
+    },
+    "Toimitettu": {
+        "sv": "Levererad",
+        "en": "Delivered"
+    },
+    "Epäonnistui": {
+        "sv": "Misslyckades",
+        "en": "Failed"
+    },
+    "alkuplasku": {
+        "fi": "Alkuperäinen lasku|Laskun numero: %1|Laskun päiväys: %2|Eräpäivä: %3",
+        "sv": "Originalfaktura|Fakturas nummer: %1|Datum: %2|Förfallodag: %3",
+        "en": "Original invoice|Invoice number: %1|Date of invoice: %2|Due date: %3"
+    },
+    "toimpvm": {
+        "fi": "Toimituspäivämäärä",
+        "sv": "Leveransdatum",
+        "en": "Date of delivery"
+    },
+    "muistutusnro": {
+        "fi": "Maksumuistutuksen numero",
+        "sv": "Betalningspåminnelses nummer",
+        "en": "Number of request for payment"
+    },
+    "asviite": {
+        "fi": "Asiakkaan viite",
+        "sv": "Kundens referens",
+        "en": "Your reference"
+    },
+    "maksumuistutus": {
+        "fi": "MAKSUMUISTUTUS",
+        "sv": "BETALNINGSPÅMINNELSE",
+        "en": "REQUEST FOR PAYMENT"
+    },
+    "hyvnro": {
+        "fi": "Hyvityslaskun numero",
+        "sv": "Kreditnotans nummer",
+        "en": "Number of compensation invoice"
+    },
+    "yhteensa": {
+        "fi": "Yhteensä",
+        "sv": "Totalt",
+        "en": "Total"
+    },
+    "mmrivi": {
+        "fi": "Laskun avoin saldo",
+        "sv": "Öppet saldo för faktura",
+        "en": "Open balance for invoice"
+    },
+    "anetto": {
+        "fi": "á netto",
+        "en": "á net"
+    },
+    "kateislasku": {
+        "fi": "Käteislasku / Kuitti",
+        "sv": "Kontantkvitto",
+        "en": "Cash receipt"
+    },
+    "muistutussaate": {
+        "fi": "Kirjanpitomme mukaan emme ole saaneet maksusuoritustanne. Pyydämme maksuanne oheisen erittelyn mukaisesti. Mikäli olette jo maksaneet laskun tai lasku on virheellinen, ottakaa yhteyttä asian selvittämiseksi.",
+        "sv": "Enligt våra noteringar är ovanstående fakturor obetalda. Vi ber er betala dem omgående. Om ni har betalt eller om faktura är felig, var vänlig och kontakta oss.",
+        "en": "According to our records, we have not yet received a remittance for invoice in the attachement. If you have already sent your payment or there is a mistake in this invoice, please contact us."
+    },
+    "eimaksettavaa": {
+        "fi": "Ei maksettavaa",
+        "sv": "Ingen betalbar",
+        "en": "No payable"
+    },
+    "luonnos": {
+        "fi": "LUONNOS",
+        "sv": "SKISS",
+        "en": "DRAFT"
+    },
+    "alv": {
+        "fi": "ALV",
+        "sv": "MOMS",
+        "en": "VAT"
+    },
+    "alvp": {
+        "fi": "Arvonlisävero",
+        "sv": "MOMS",
+        "en": "VAT"
+    },
+    "btl": {
+        "fi": "Tililtä nro|Från konto nr",
+        "sv": "Tililtä nro|Från konto nr",
+        "en": "From account|no."
+    },
+    "btilis": {
+        "fi": "TILISIIRTO. GIRERING",
+        "sv": "TILISIIRTO. GIRERING",
+        "en": "CREDIT TRANSFER"
+    },
+    "pvm": {
+        "fi": "Päivämäärä",
+        "sv": "Datum",
+        "en": "Date"
+    },
+    "bvn": {
+        "fi": "Viitenumero|Ref.nr.",
+        "sv": "Viitenumero|Ref.nr.",
+        "en": "Ref. No."
+    },
+    "huomaika": {
+        "fi": "Huomautusaika",
+        "sv": "Anmärkningstid",
+        "en": "Period for complaints"
+    },
+    "lkm": {
+        "fi": "Määrä",
+        "sv": "Antal",
+        "en": "Qty"
+    },
+    "muistutusmaksu": {
+        "fi": "Huomautuskulut",
+        "sv": "Betalningspåminnelses avgift",
+        "en": "Request for payment fee"
+    },
+    "alv0": {
+        "fi": "Veroton myynti",
+        "sv": "Skattefri försäljning ",
+        "en": "Tax free sale"
+    },
+    "alvtunnus": {
+        "fi": "ALV-tunnus",
+        "sv": "MOMS-nummer",
+        "en": "VAT number"
+    },
+    "paivaa": {
+        "fi": "päivää",
+        "sv": "dagar",
+        "en": "days"
+    },
+    "veroton": {
+        "fi": "Veroton",
+        "sv": "Utan skatt",
+        "en": "Excluding VAT"
+    },
+    "erapvm": {
+        "fi": "Eräpäivä",
+        "sv": "Förfallodag",
+        "en": "Due date"
+    },
+    "bic": {
+        "fi": "BIC",
+        "sv": "BIC",
+        "en": "BIC"
+    },
+    "viivkorko": {
+        "fi": "Viivästyskorko",
+        "sv": "Dröjsmålsränta",
+        "en": "Interest on overdue payments"
+    },
+    "maksettu": {
+        "fi": "Maksettu",
+        "sv": "Betald",
+        "en": "Paid"
+    },
+    "laskuotsikko": {
+        "fi": "Lasku",
+        "sv": "Faktura",
+        "en": "Invoice"
+    },
+    "muistutusteksti": {
+        "fi": "Kirjanpitomme mukaan emme ole saaneet maksusuoritustanne. Pyydämme maksuanne alla olevan erittelyn mukaisesti. Mikäli olette jo maksaneet laskun tai lasku on virheellinen, ottakaa yhteyttä asian selvittämiseksi.",
+        "sv": "Enligt våra noteringar är ovanstående fakturor obetalda. Vi ber er betala dem omgående. Om ni har betalt eller om faktura är felig, var vänlig och kontakta oss.",
+        "en": "According to our records, we have not yet received a remittance for above invoice. If you have already sent your payment or there is a mistake in this invoice, please contact us."
+    },
+    "asytunnus": {
+        "fi": "Asiakkaan y-tunnus",
+        "sv": "Kundens FO-nummer",
+        "en": "Customer's Business ID"
+    },
+    "jatkuu": {
+        "fi": "Jatkuu...",
+        "sv": "Fortsätter...",
+        "en": "To be continued..."
+    },
+    "puhelin": {
+        "fi": "Puhelin",
+        "sv": "Telefon",
+        "en": "Phone"
+    },
+    "eur": {
+        "fi": "Euro",
+        "sv": "Euro",
+        "en": "Euro"
+    },
+    "ale%": {
+        "fi": "Alennus",
+        "sv": "rabatt%",
+        "en": "discount%"
+    },
+    "ale": {
+        "fi": "Alennus",
+        "sv": "Rabatt",
+        "en": "Discount"
+    },
+    "lnro": {
+        "fi": "Laskun numero",
+        "sv": "Fakturans nummer",
+        "en": "Invoice number"
+    },
+    "bst": {
+        "fi": "Saajan|tilinumero|Mottagarens|kontonummer",
+        "sv": "Saajan|tilinumero|Mottagarens|kontonummer",
+        "en": "Recipient's|account number"
+    },
+    "virtviiv": {
+        "fi": "Virtuaaliviivakoodi",
+        "sv": "Virtuell streckkod",
+        "en": "Virtual barcode"
+    },
+    "alv91": {
+        "fi": "Voittomarginaalijärjestelmä - Käytetyt tavarat",
+        "sv": "Vinstmarginalsystem - Begagnade varor",
+        "en": "Margin scheme - Second-hand goods"
+    },
+    "bmo": {
+        "fi": "Maksajan|nimi ja|osoite|Betalarens|namn och|address",
+        "sv": "Maksajan|nimi ja|osoite|Betalarens|namn och|address",
+        "en": "Payer's|name and|address"
+    },
+    "alv93": {
+        "fi": "Voittomarginaalijärjestelmä - Keräily- ja antiikkiesineet",
+        "sv": "Vinstmarginalsystem - Samlarföremål och antikviteter",
+        "en": "Margin scheme - Collectors' items and antiques"
+    },
+    "alv92": {
+        "fi": "Voittomarginaalijärjestelmä - Taide-esineet",
+        "sv": "Vinstmarginalsystem - Konstverk",
+        "en": "Margin scheme - Works of art"
+    },
+    "alv15": {
+        "fi": "AVL 65 §: Käännetty verovelvollisuus, arvonlisäverodirektiivi art. 44",
+        "sv": "AVL 65 §: Omvänd skattsskyldighet, momsdirektivet artikel 44",
+        "en": "AVL 65 §: Reverse charge, VAT Directive art. 44"
+    },
+    "alv14": {
+        "fi": "AVL 72a §: ALV 0% Yhteisömyynti",
+        "sv": "AVL 72 a §: Moms 0 % Gemenskapförsäljning",
+        "en": "AVL 72a §: VAT 0% Intra Community supply"
+    },
+    "alv16": {
+        "fi": "AVL 8 c §: Käännetty verovelvollisuus",
+        "sv": "AVL 8 c: Omvänd skattsskyldighet, momsdirektivet artikel 199",
+        "en": "AVL 8 c §: Reverse charge, VAT Directive art. 199"
+    },
+    "alv19": {
+        "fi": "ALV 0%",
+        "sv": "MOMS 0%",
+        "en": "VAT 0%"
+    },
+    "iban": {
+        "fi": "IBAN",
+        "sv": "IBAN",
+        "en": "IBAN"
+    },
+    "aiempimuistutus": {
+        "fi": "Aiempi maksumuistutus|Laskun numero: %1|Laskun päiväys: %2|Eräpäivä: %3",
+        "sv": "Tidigare betalningspåminnelse|Faktura nummer: %1|Datum: %2|Förfallodag: %3",
+        "en": "Earlier request for payment|Invoice number: %1|Date on invoice: %2|Due date: %3"
+    },
+    "alv13": {
+        "fi": "Voittomarginaalijärjestelmä",
+        "sv": "Vinstmarginalsystem - Begagnade varor",
+        "en": "Margin scheme"
+    },
+    "lpvm": {
+        "fi": "Laskun päivämäärä",
+        "sv": "Datum",
+        "en": "Date"
+    },
+    "viitenro": {
+        "fi": "Viitenumero",
+        "sv": "Referensnummer",
+        "en": "Reference number"
+    },
+    "hyvitysteksti": {
+        "fi": "Hyvityslasku laskulle %1, päiväys %2",
+        "sv": "Kompensation för faktura %1, datum %2",
+        "en": "Compensation for invoice %1, date %2"
+    },
+    "hyvpvm": {
+        "fi": "Hyvityksen päivämäärä",
+        "sv": "Kompensationdatum",
+        "en": "Date of compensation"
+    },
+    "sahkoposti": {
+        "fi": "Sähköposti",
+        "sv": "E-post",
+        "en": "Email"
+    },
+    "bsa": {
+        "fi": "Saaja|Mottagare",
+        "sv": "Saaja|Mottagare",
+        "en": "Recipient"
+    },
+    "ahinta": {
+        "fi": "á hinta",
+        "sv": "á pris",
+        "en": "á price"
+    },
+    "hinta": {
+        "fi": "Hinta",
+        "sv": "Pris",
+        "en": "Price"
+    },
+    "ennakkolasku": {
+        "fi": "Ennakkolasku",
+        "sv": "Förhandsfaktura",
+        "en": "Advance invoice"
+    },
+    "enhyri": {
+        "fi": "Ennakkolaskun %1 hyvitys",
+        "sv": "Kompensation för förhandsfaktura %1",
+        "en": "Compensation for advance invoice %1"
+    },
+    "alennus": {
+        "sv": "rabatt",
+        "en": "discount"
+    },
+    "summa": {
+        "fi": "Laskun summa",
+        "sv": "Totalt",
+        "en": "Total"
+    },
+    "hlasku": {
+        "fi": "Hyvityslasku",
+        "sv": "Kreditnota",
+        "en": "Compensation invoice"
+    },
+    "ytunnus": {
+        "fi": "Y-tunnus",
+        "sv": "FO-nummer",
+        "en": "Business ID"
+    },
+    "verollinen": {
+        "fi": "Verollinen",
+        "sv": "Med skatten",
+        "en": "Includes VAT"
+    },
+    "YhteensaVeroton": {
+        "fi": "Yhteensä veroton",
+        "sv": "Totalt utan skatten",
+        "en": "Total excludes VAT"
+    },
+    "YhteensaVerollinen": {
+        "fi": "Yhteensä verollinen",
+        "sv": "Totalt med skatten",
+        "en": "Total includes VAT"
+    },
+    "mmotsikko": {
+        "fi": "Maksumuistutus laskusta %1",
+        "sv": "Betalningspåminnelse för faktura %1",
+        "en": "Request for payment %1"
+    },
+    "Yhteensa": {
+        "fi": "Yhteensä",
+        "sv": "Totalt",
+        "en": "Total"
+    },
+    "eialv": {
+        "fi": "Myyjä ei arvonlisäverovelvollinen",
+        "sv": "Säljare är inte momsskyldig",
+        "en": "Seller is not liable to pay VAT"
+    },
+    "behto": {
+        "fi": "Maksu välitetään saajalle maksujenvälityksen ehtojen mukaisesti ja vain maksajan ilmoittaman tilinumeron perusteella.|Betalning förmedlas till mottagaren enligt villkoren för betalningsförmedling och endast till det kontonummer som betalaren angivit.",
+        "sv": "Maksu välitetään saajalle maksujenvälityksen ehtojen mukaisesti ja vain maksajan ilmoittaman tilinumeron perusteella.|Betalning förmedlas till mottagaren enligt villkoren för betalningsförmedling och endast till det kontonummer som betalaren angivit.",
+        "en": "The payment will be cleared for the recipient in accordance with the General terms for payment transmission and only on the basis of the account number given by the payer."
+    },
+    "harjoitus": {
+        "fi": "HARJOITUS",
+        "sv": "ÖVNING",
+        "en": "TRIAL"
+    },
+    "aiempisaldo": {
+        "fi": "Alemman erittelyn mukaisista laskuista on maksamatta yhteensä %L1 €",
+        "sv": "Obetalda totalsumman från fakturor enligt följande specificering är %L1 €",
+        "en": "The total unpayed amount of invoices detailed below is %L1 €"
+    },
+    "asalvtunnus": {
+        "fi": "Asiakkaan ALV-tunnus",
+        "sv": "Kundens MOMS-nummer",
+        "en": "Customer's VAT number"
+    },
+    "netto": {
+        "fi": "Veroton",
+        "sv": "Utan skatt",
+        "en": "Excludes VAT"
+    },
+    "nimike": {
+        "fi": "Nimike",
+        "sv": "Item",
+        "en": "Item"
+    },
+    "bep": {
+        "fi": "Eräpäivä|Förfallodag",
+        "sv": "Eräpäivä|Förfallodag",
+        "en": "Due date"
+    },
+    "kpl": {
+        "fi": "Kpl",
+        "sv": "Antal",
+        "en": "Quantity"
+    },
+    "bak": {
+        "fi": "Allekirjoitus|Underskrift",
+        "sv": "Allekirjoitus|Underskrift",
+        "en": "Signature"
+    },
+    "kotisivu": {
+        "fi": "Kotisivu",
+        "sv": "Hemsida",
+        "en": "Homepage"
+    },
+    "pankki": {
+        "fi": "Pankki",
+        "sv": "Bank",
+        "en": "Bank"
+    },
+    "hyvityslasku": {
+        "fi": "Hyvityslasku",
+        "sv": "Kreditnota",
+        "en": "Credit note"
+    },
+    "hyvitettavaNumero": {
+        "fi": "Hyvitettävän laskun numero",
+        "sv": "Krediterbart faktureringsnummer",
+        "en": "Credable invoice number"
+    },
+    "hyvitettavaPvm": {
+        "fi": "Hyvitettävän laskun pvm",
+        "sv": "Krediterbart faktureringsdatum",
+        "en": "Credable invoice date"
+    },
+    "hyvPvm": {
+        "fi": "Hyvityslaskun pvm",
+        "sv": "Kreditnotans datum",
+        "en": "Date of credit note"
+    },
+    "muistutuspvm": {
+        "fi": "Maksumuistutuksen pvm",
+        "sv": "Betalningsåminnelses datum",
+        "en": "Date of request for payment"
+    },
+    "UN_C62": {
+        "fi": "kpl",
+        "sv": "st",
+        "en": "pcs"
+    },
+    "UN_NMP": {
+        "fi": "pkt",
+        "sv": "förpackningar",
+        "en": "packets"
+    },
+    "UN_IE": {
+        "fi": "hlö",
+        "sv": "personer",
+        "en": "persons"
+    },
+    "UN_KGM": {
+        "fi": "kg",
+        "sv": "kg",
+        "en": "kg"
+    },
+    "UN_LTR": {
+        "fi": "l",
+        "sv": "l",
+        "en": "litre"
+    },
+    "UN_ANN": {
+        "fi": "v",
+        "sv": "år",
+        "en": "ann"
+    },
+    "UN_MON": {
+        "fi": "kk",
+        "sv": "mån",
+        "en": "mon"
+    },
+    "UN_DAY": {
+        "fi": "pv",
+        "sv": "dag",
+        "en": "day"
+    },
+    "UN_HUR": {
+        "fi": "h",
+        "sv": "h",
+        "en": "hour"
+    },
+    "UN_MIN": {
+        "fi": "min",
+        "sv": "min",
+        "en": "min"
+    },
+    "UN_LH": {
+        "fi": "h",
+        "sv": "h",
+        "en": "hour"
+    },
+    "UN_ACT": {
+        "fi": "yks",
+        "sv": "enhet",
+        "en": "unit"
+    },
+    "UN_E50": {
+        "fi": "yks",
+        "sv": "enhet",
+        "en": "unit"
+    },
+    "UN_E51": {
+        "fi": "krt",
+        "sv": "gång",
+        "en": "job"
+    },
+    "UN_KMT": {
+        "fi": "km",
+        "sv": "km",
+        "en": "km"
+    },
+    "UN_KWH": {
+        "fi": "kWh",
+        "sv": "kWh",
+        "en": "kWh"
+    },
+    "UN_MTR": {
+        "fi": "m",
+        "sv": "m",
+        "en": "m"
+    },
+    "UN_CMT": {
+        "fi": "cm",
+        "sv": "cm",
+        "en": "cm"
+    },
+    "UN_MTK": {
+        "fi": "m²",
+        "sv": "m²",
+        "en": "m²"
+    },
+    "UN_MTQ": {
+        "fi": "m³",
+        "sv": "m³",
+        "en": "m³"
+    },
+    "UN_E21": {
+        "fi": "osaketta",
+        "sv": "aktier",
+        "en": "share"
+    },
+    "UN_ZP": {
+        "fi": "sivua",
+        "sv": "sidor",
+        "en": "pages"
+    },
+    "UN_H18": {
+        "fi": "ha",
+        "sv": "ha",
+        "en": "ha"
+    },
+    "toimitettu": {
+        "fi": "Toimitettu",
+        "sv": "Levererad",
+        "en": "Delivered"
+    },
+    "jalkitoimitus": {
+        "fi": "Jälkitoimitus",
+        "sv": "Efterleverans",
+        "en": "Subsequent delivery"
+    },
+    "huoneisto": {
+        "fi": "Huoneisto",
+        "sv": "Lågenhet",
+        "en": "Flat"
+    },
+    "laskutusjakso": {
+        "fi": "Laskutuskausi",
+        "sv": "Fakturingsperiod",
+        "en": "Invoicing period"
+    },
+    "maksettavaa": {
+        "fi": "Maksettavaa",
+        "sv": "Betalningsbelopp",
+        "en": "Payable"
+    },
+    "tilausnro": {
+        "fi": "Tilausnumero",
+        "sv": "Beställningsnummer",
+        "en": "Order number"
+    },
+    "sopimusnro": {
+        "fi": "Sopimusnumero",
+        "sv": "Avtalsnummer",
+        "en": "Contract number"
+    },
+    "myyja": {
+        "fi": "Myyjä",
+        "sv": "Säljare",
+        "en": "Salesperson"
+    },
+    "tilaaja": {
+        "fi": "Tilaaja",
+        "sv": "Beställare",
+        "en": "Orderer"
+    },
+    "tilauspvm": {
+        "fi": "Tilauspäivämäärä",
+        "sv": "Beställningdatum",
+        "en": "Order date"
+    },
+    "Vastaavaa": {
+        "sv": "Passiva",
+        "en": "Assets"
+    },
+    "Poistokelpoinen omaisuus menojäännöspoisto": {
+        "sv": "Avskrivningbara tillgångar restvärdeavskrivning",
+        "en": "Depreciable assets (declining balance)"
+    },
+    "Poistokelpoinen omaisuus tasapoistolla": {
+        "sv": "Avskrivningbara tillgångar linjär avskrivning",
+        "en": "Depreciable assets (straight-line)"
+    },
+    "Saatavaa": {
+        "sv": "Fordringar",
+        "en": "Receivables"
+    },
+    "Myyntisaatavat": {
+        "sv": "Försäljningsfordringar",
+        "en": "Trade receivables"
+    },
+    "Siirtosaamiset": {
+        "sv": "Resultatregleringsfordringar",
+        "en": "Accrued receivables"
+    },
+    "Arvonlisäverosaatava": {
+        "sv": "Mervärdesskattefordringar",
+        "en": "VAT receivable"
+    },
+    "Maksuperusteisen alv:n kohdentamaton saatava": {
+        "sv": "Icke fördelat mervärdeskattefordringar enligt betalningsprincipen",
+        "en": "Unallocated cash-based VAT receivable"
+    },
+    "Verosaatava": {
+        "sv": "Skattefordningar",
+        "en": "Tax receivable"
+    },
+    "Käteisvarat": {
+        "sv": "Kassa",
+        "en": "Cash"
+    },
+    "Pankkitili": {
+        "sv": "Bankkonto",
+        "en": "Bank account"
+    },
+    "Vastattavaa": {
+        "sv": "Passiva",
+        "en": "Liabilities"
+    },
+    "Edellisten tilikausien voitto/tappio": {
+        "sv": "Vinst (förlust) från tidigare perioder",
+        "en": "Profit/loss from previous periods"
+    },
+    "Tilikauden tulos": {
+        "sv": "Räkenskapsperiodens resultat",
+        "en": "Period result"
+    },
+    "Velat": {
+        "sv": "Skulder",
+        "en": "Liabilities"
+    },
+    "Ostovelat": {
+        "sv": "Leverantörsskulder",
+        "en": "Accounts payable"
+    },
+    "Siirtovelat": {
+        "sv": "Resultatregleringsskulder",
+        "en": "Accrued liabilities"
+    },
+    "Arvonlisäverovelka": {
+        "sv": "Mervärdesskatteskuld",
+        "en": "VAT liability"
+    },
+    "Maksuperusteisen alv:n kohdentamaton velka": {
+        "sv": "Icke fördelat mervärdeskatteskulder enligt betalningsprincipen",
+        "en": "Unallocated cash-based VAT liability"
+    },
+    "Verovelka": {
+        "sv": "Skatteskulder",
+        "en": "Tax liability"
+    },
+    "Yksityisnostot": {
+        "sv": "Privat bruk ",
+        "en": "Private withdrawals"
+    },
+    "Tulot": {
+        "sv": "Inkomster",
+        "en": "Income"
+    },
+    "Liikevaihtotulo (myynti)": {
+        "sv": "Omsättinginkomst (försäljning)",
+        "en": "Revenue (sales)"
+    },
+    "Verottomat tulot": {
+        "sv": "Skattefria inkomster",
+        "en": "Tax-exempt income"
+    },
+    "Veroton myynti": {
+        "sv": "Försäljning av tjänster till andra EU-länder",
+        "en": "Tax-exempt sales"
+    },
+    "Menot": {
+        "sv": "Utgifter",
+        "en": "Expenses"
+    },
+    "Poistot": {
+        "sv": "Avskriningar",
+        "en": "Depreciation"
+    },
+    "Vähennyskelvottomat menot": {
+        "sv": "Icke avragskill utgifter",
+        "en": "Non-deductible expenses"
+    },
+    "Puoliksi vähennyskelpoiset menot": {
+        "sv": "Halvt avragskill utgifter",
+        "en": "Half-deductible expenses"
+    },
+    "Vähennyskelvottomat poistot": {
+        "sv": "Icke avragskill avskrivningar",
+        "en": "Non-deductible depreciation"
+    },
+    "Ennakkoverot": {
+        "sv": "Förskottsskatter",
+        "en": "Advance taxes"
+    },
+    "KK1": {
+        "fi": "Tammikuu",
+        "sv": "Januari",
+        "en": "January"
+    },
+    "KK2": {
+        "fi": "Helmikuu",
+        "sv": "Februari",
+        "en": "February"
+    },
+    "KK3": {
+        "fi": "Maaliskuu",
+        "sv": "Mars",
+        "en": "March"
+    },
+    "KK4": {
+        "fi": "Huhtikuu",
+        "sv": "April",
+        "en": "April"
+    },
+    "KK5": {
+        "fi": "Toukokuu",
+        "sv": "Maj",
+        "en": "May"
+    },
+    "KK6": {
+        "fi": "Kesäkuu",
+        "sv": "Juni",
+        "en": "June"
+    },
+    "KK7": {
+        "fi": "Heinäkuu",
+        "sv": "Juli",
+        "en": "July"
+    },
+    "KK8": {
+        "fi": "Elokuu",
+        "sv": "Augusti",
+        "en": "August"
+    },
+    "KK9": {
+        "fi": "Syyskuu",
+        "sv": "September",
+        "en": "September"
+    },
+    "KK10": {
+        "fi": "Lokakuu",
+        "sv": "Oktober",
+        "en": "October"
+    },
+    "KK11": {
+        "fi": "Marraskuu",
+        "sv": "November",
+        "en": "November"
+    },
+    "KK12": {
+        "fi": "Joulukuu",
+        "sv": "December",
+        "en": "December"
+    },
+    "Tilinpäätöstä on säilytettävä %1 saakka": {
+        "sv": "Bokslutet ska bevaras upp till %1",
+        "en": "Financial statements must be kept until %1"
+    },
+    "Tositteita on säilytettävä %1 saakka": {
+        "sv": "Verifikationerna ska bevaras upp till %1",
+        "en": "Vouchers must be kept up to %1"
+    },
+    "Vientejä %1 kpl": {
+        "sv": "%1 konteringar",
+        "en": "%1 entries"
+    }
+}

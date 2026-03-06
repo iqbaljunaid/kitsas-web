@@ -1,0 +1,78 @@
+/**
+ * AloitusSivu — kirjanpidon valinta kirjautumisen jälkeen
+ */
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { api } from "../../api/client.js";
+import { useAuthStore } from "../../stores/authStore.js";
+
+interface KirjanpitoRivi {
+  id: string;
+  nimi: string;
+  tyyppi: "yritys" | "yhdistys" | "asoy";
+  oikeudet: string;
+}
+
+export function AloitusSivu() {
+  const navigate = useNavigate();
+  const { email, kirjauduUlos, asetaKirjanpito } = useAuthStore();
+
+  const { data: kirjanpidot, isLoading } = useQuery({
+    queryKey: ["books"],
+    queryFn: () => api.get<KirjanpitoRivi[]>("/books"),
+  });
+
+  const valitseMutation = useMutation({
+    mutationFn: (bookId: string) =>
+      api.post<{ token: string }>(`/books/${bookId}/access`, {}),
+    onSuccess: (data, bookId) => {
+      asetaKirjanpito(bookId, data.token);
+      void navigate("/kirjaus");
+    },
+  });
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <header className="bg-white border-b px-6 py-4 flex justify-between items-center">
+        <h1 className="text-xl font-bold text-kitsas-700">Kitsas</h1>
+        <div className="flex items-center gap-4">
+          <span className="text-sm text-gray-500">{email}</span>
+          <button
+            onClick={kirjauduUlos}
+            className="text-sm text-gray-600 hover:text-gray-900"
+          >
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Select ledger</h2>
+
+        {isLoading && (
+          <p className="text-gray-500">Loading ledgers...</p>
+        )}
+
+        <div className="space-y-3">
+          {kirjanpidot?.map((kp) => (
+            <button
+              key={kp.id}
+              onClick={() => valitseMutation.mutate(kp.id)}
+              disabled={valitseMutation.isPending}
+              className="w-full bg-white border rounded-lg px-4 py-4 text-left hover:border-kitsas-500 hover:shadow-sm transition-all"
+            >
+              <div className="font-medium text-gray-900">{kp.nimi}</div>
+              <div className="text-sm text-gray-500 mt-1">
+                {kp.tyyppi === "yritys"
+                  ? "Company"
+                  : kp.tyyppi === "yhdistys"
+                    ? "Association"
+                    : "Housing company"}
+              </div>
+            </button>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}

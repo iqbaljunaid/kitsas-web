@@ -1,0 +1,17 @@
+{
+  "name": "@kitsas/tilikartat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./yritys/tilit": "./yritys/tilit.json",
+    "./yritys/asetukset": "./yritys/asetukset.json",
+    "./yritys/raportit": "./yritys/raportit.json",
+    "./yhdistys/tilit": "./yhdistys/tilit.json",
+    "./yhdistys/asetukset": "./yhdistys/asetukset.json",
+    "./yhdistys/raportit": "./yhdistys/raportit.json",
+    "./asoy/tilit": "./asoy/tilit.json",
+    "./asoy/asetukset": "./asoy/asetukset.json",
+    "./asoy/raportit": "./asoy/raportit.json"
+  }
+}

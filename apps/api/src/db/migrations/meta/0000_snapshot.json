@@ -1,0 +1,1473 @@
+{
+  "id": "4f3f480e-090b-4705-b2fe-ad04ab34e3ea",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.AlvIlmoitus": {
+      "name": "AlvIlmoitus",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "AlvIlmoitus_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "alkupvm": {
+          "name": "alkupvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "loppupvm": {
+          "name": "loppupvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luotu": {
+          "name": "luotu",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "NOW()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Asetus": {
+      "name": "Asetus",
+      "schema": "",
+      "columns": {
+        "avain": {
+          "name": "avain",
+          "type": "varchar(128)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "arvo": {
+          "name": "arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "muokattu": {
+          "name": "muokattu",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Budjetti": {
+      "name": "Budjetti",
+      "schema": "",
+      "columns": {
+        "tilikausi": {
+          "name": "tilikausi",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kohdennus": {
+          "name": "kohdennus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tili": {
+          "name": "tili",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sentti": {
+          "name": "sentti",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Budjetti_tilikausi_Tilikausi_alkaa_fk": {
+          "name": "Budjetti_tilikausi_Tilikausi_alkaa_fk",
+          "tableFrom": "Budjetti",
+          "tableTo": "Tilikausi",
+          "columnsFrom": [
+            "tilikausi"
+          ],
+          "columnsTo": [
+            "alkaa"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Budjetti_kohdennus_Kohdennus_id_fk": {
+          "name": "Budjetti_kohdennus_Kohdennus_id_fk",
+          "tableFrom": "Budjetti",
+          "tableTo": "Kohdennus",
+          "columnsFrom": [
+            "kohdennus"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Budjetti_tili_Tili_numero_fk": {
+          "name": "Budjetti_tili_Tili_numero_fk",
+          "tableFrom": "Budjetti",
+          "tableTo": "Tili",
+          "columnsFrom": [
+            "tili"
+          ],
+          "columnsTo": [
+            "numero"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Budjetti_tilikausi_kohdennus_tili_pk": {
+          "name": "Budjetti_tilikausi_kohdennus_tili_pk",
+          "columns": [
+            "tilikausi",
+            "kohdennus",
+            "tili"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Kohdennus": {
+      "name": "Kohdennus",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Kohdennus_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tyyppi": {
+          "name": "tyyppi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kuuluu": {
+          "name": "kuuluu",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "kohdennus_tyyppi_check": {
+          "name": "kohdennus_tyyppi_check",
+          "value": "\"Kohdennus\".\"tyyppi\" IN (0,1,2,3)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Kumppani": {
+      "name": "Kumppani",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Kumppani_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "nimi": {
+          "name": "nimi",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alvtunnus": {
+          "name": "alvtunnus",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "kumppani_nimi_index": {
+          "name": "kumppani_nimi_index",
+          "columns": [
+            {
+              "expression": "nimi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.KumppaniIban": {
+      "name": "KumppaniIban",
+      "schema": "",
+      "columns": {
+        "iban": {
+          "name": "iban",
+          "type": "varchar(30)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kumppani": {
+          "name": "kumppani",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "KumppaniIban_kumppani_Kumppani_id_fk": {
+          "name": "KumppaniIban_kumppani_Kumppani_id_fk",
+          "tableFrom": "KumppaniIban",
+          "tableTo": "Kumppani",
+          "columnsFrom": [
+            "kumppani"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.KumppaniRyhmassa": {
+      "name": "KumppaniRyhmassa",
+      "schema": "",
+      "columns": {
+        "kumppani": {
+          "name": "kumppani",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ryhma": {
+          "name": "ryhma",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "KumppaniRyhmassa_kumppani_Kumppani_id_fk": {
+          "name": "KumppaniRyhmassa_kumppani_Kumppani_id_fk",
+          "tableFrom": "KumppaniRyhmassa",
+          "tableTo": "Kumppani",
+          "columnsFrom": [
+            "kumppani"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "KumppaniRyhmassa_ryhma_Ryhma_id_fk": {
+          "name": "KumppaniRyhmassa_ryhma_Ryhma_id_fk",
+          "tableFrom": "KumppaniRyhmassa",
+          "tableTo": "Ryhma",
+          "columnsFrom": [
+            "ryhma"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "KumppaniRyhmassa_kumppani_ryhma_pk": {
+          "name": "KumppaniRyhmassa_kumppani_ryhma_pk",
+          "columns": [
+            "kumppani",
+            "ryhma"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Liite": {
+      "name": "Liite",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Liite_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tosite": {
+          "name": "tosite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nimi": {
+          "name": "nimi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "roolinimi": {
+          "name": "roolinimi",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tyyppi": {
+          "name": "tyyppi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sha": {
+          "name": "sha",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "storage_key": {
+          "name": "storage_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luotu": {
+          "name": "luotu",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "NOW()"
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "liite_tosite": {
+          "name": "liite_tosite",
+          "columns": [
+            {
+              "expression": "tosite",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Liite_tosite_Tosite_id_fk": {
+          "name": "Liite_tosite_Tosite_id_fk",
+          "tableFrom": "Liite",
+          "tableTo": "Tosite",
+          "columnsFrom": [
+            "tosite"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "liite_tosite_roolinimi": {
+          "name": "liite_tosite_roolinimi",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tosite",
+            "roolinimi"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Merkkaus": {
+      "name": "Merkkaus",
+      "schema": "",
+      "columns": {
+        "vienti": {
+          "name": "vienti",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kohdennus": {
+          "name": "kohdennus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Merkkaus_vienti_Vienti_id_fk": {
+          "name": "Merkkaus_vienti_Vienti_id_fk",
+          "tableFrom": "Merkkaus",
+          "tableTo": "Vienti",
+          "columnsFrom": [
+            "vienti"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "Merkkaus_kohdennus_Kohdennus_id_fk": {
+          "name": "Merkkaus_kohdennus_Kohdennus_id_fk",
+          "tableFrom": "Merkkaus",
+          "tableTo": "Kohdennus",
+          "columnsFrom": [
+            "kohdennus"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Merkkaus_vienti_kohdennus_pk": {
+          "name": "Merkkaus_vienti_kohdennus_pk",
+          "columns": [
+            "vienti",
+            "kohdennus"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Otsikko": {
+      "name": "Otsikko",
+      "schema": "",
+      "columns": {
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "taso": {
+          "name": "taso",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "muokattu": {
+          "name": "muokattu",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "Otsikko_numero_taso_pk": {
+          "name": "Otsikko_numero_taso_pk",
+          "columns": [
+            "numero",
+            "taso"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Rivi": {
+      "name": "Rivi",
+      "schema": "",
+      "columns": {
+        "tosite": {
+          "name": "tosite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rivi": {
+          "name": "rivi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tuote": {
+          "name": "tuote",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "myyntikpl": {
+          "name": "myyntikpl",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ostokpl": {
+          "name": "ostokpl",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ahinta": {
+          "name": "ahinta",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "rivi_tosite": {
+          "name": "rivi_tosite",
+          "columns": [
+            {
+              "expression": "tosite",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Rivi_tosite_Tosite_id_fk": {
+          "name": "Rivi_tosite_Tosite_id_fk",
+          "tableFrom": "Rivi",
+          "tableTo": "Tosite",
+          "columnsFrom": [
+            "tosite"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Rivi_tosite_rivi_pk": {
+          "name": "Rivi_tosite_rivi_pk",
+          "columns": [
+            "tosite",
+            "rivi"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Ryhma": {
+      "name": "Ryhma",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Ryhma_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "nimi": {
+          "name": "nimi",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Tili": {
+      "name": "Tili",
+      "schema": "",
+      "columns": {
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tyyppi": {
+          "name": "tyyppi",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "iban": {
+          "name": "iban",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "muokattu": {
+          "name": "muokattu",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Tilikausi": {
+      "name": "Tilikausi",
+      "schema": "",
+      "columns": {
+        "alkaa": {
+          "name": "alkaa",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "loppuu": {
+          "name": "loppuu",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "Tilikausi_loppuu_unique": {
+          "name": "Tilikausi_loppuu_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "loppuu"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Tosite": {
+      "name": "Tosite",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Tosite_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "pvm": {
+          "name": "pvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tyyppi": {
+          "name": "tyyppi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tila": {
+          "name": "tila",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 100
+        },
+        "tunniste": {
+          "name": "tunniste",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sarja": {
+          "name": "sarja",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "otsikko": {
+          "name": "otsikko",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kumppani": {
+          "name": "kumppani",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "laskupvm": {
+          "name": "laskupvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "erapvm": {
+          "name": "erapvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "viite": {
+          "name": "viite",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tosite_pvm": {
+          "name": "tosite_pvm",
+          "columns": [
+            {
+              "expression": "pvm",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tosite_tyyppi": {
+          "name": "tosite_tyyppi",
+          "columns": [
+            {
+              "expression": "tyyppi",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tosite_tila": {
+          "name": "tosite_tila",
+          "columns": [
+            {
+              "expression": "tila",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Tosite_kumppani_Kumppani_id_fk": {
+          "name": "Tosite_kumppani_Kumppani_id_fk",
+          "tableFrom": "Tosite",
+          "tableTo": "Kumppani",
+          "columnsFrom": [
+            "kumppani"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Tositeloki": {
+      "name": "Tositeloki",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Tositeloki_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tosite": {
+          "name": "tosite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aika": {
+          "name": "aika",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "NOW()"
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "userid": {
+          "name": "userid",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tila": {
+          "name": "tila",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tositeloki_tosite": {
+          "name": "tositeloki_tosite",
+          "columns": [
+            {
+              "expression": "tosite",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Tositeloki_tosite_Tosite_id_fk": {
+          "name": "Tositeloki_tosite_Tosite_id_fk",
+          "tableFrom": "Tositeloki",
+          "tableTo": "Tosite",
+          "columnsFrom": [
+            "tosite"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Tuote": {
+      "name": "Tuote",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Tuote_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "nimike": {
+          "name": "nimike",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Vakioviite": {
+      "name": "Vakioviite",
+      "schema": "",
+      "columns": {
+        "viite": {
+          "name": "viite",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tili": {
+          "name": "tili",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kohdennus": {
+          "name": "kohdennus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "otsikko": {
+          "name": "otsikko",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alkaen": {
+          "name": "alkaen",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paattyen": {
+          "name": "paattyen",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Vakioviite_tili_Tili_numero_fk": {
+          "name": "Vakioviite_tili_Tili_numero_fk",
+          "tableFrom": "Vakioviite",
+          "tableTo": "Tili",
+          "columnsFrom": [
+            "tili"
+          ],
+          "columnsTo": [
+            "numero"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "Vakioviite_kohdennus_Kohdennus_id_fk": {
+          "name": "Vakioviite_kohdennus_Kohdennus_id_fk",
+          "tableFrom": "Vakioviite",
+          "tableTo": "Kohdennus",
+          "columnsFrom": [
+            "kohdennus"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Vienti": {
+      "name": "Vienti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "Vienti_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "rivi": {
+          "name": "rivi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tosite": {
+          "name": "tosite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tyyppi": {
+          "name": "tyyppi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "pvm": {
+          "name": "pvm",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tili": {
+          "name": "tili",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kohdennus": {
+          "name": "kohdennus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "selite": {
+          "name": "selite",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "debetsnt": {
+          "name": "debetsnt",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kreditsnt": {
+          "name": "kreditsnt",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "eraid": {
+          "name": "eraid",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alvprosentti": {
+          "name": "alvprosentti",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alvkoodi": {
+          "name": "alvkoodi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kumppani": {
+          "name": "kumppani",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jaksoalkaa": {
+          "name": "jaksoalkaa",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jaksoloppuu": {
+          "name": "jaksoloppuu",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "arkistotunnus": {
+          "name": "arkistotunnus",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "json": {
+          "name": "json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "vienti_tosite": {
+          "name": "vienti_tosite",
+          "columns": [
+            {
+              "expression": "tosite",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "vienti_pvm": {
+          "name": "vienti_pvm",
+          "columns": [
+            {
+              "expression": "pvm",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "vienti_tili": {
+          "name": "vienti_tili",
+          "columns": [
+            {
+              "expression": "tili",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "vienti_kohdennus": {
+          "name": "vienti_kohdennus",
+          "columns": [
+            {
+              "expression": "kohdennus",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Vienti_tosite_Tosite_id_fk": {
+          "name": "Vienti_tosite_Tosite_id_fk",
+          "tableFrom": "Vienti",
+          "tableTo": "Tosite",
+          "columnsFrom": [
+            "tosite"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "Vienti_tili_Tili_numero_fk": {
+          "name": "Vienti_tili_Tili_numero_fk",
+          "tableFrom": "Vienti",
+          "tableTo": "Tili",
+          "columnsFrom": [
+            "tili"
+          ],
+          "columnsTo": [
+            "numero"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "Vienti_kohdennus_Kohdennus_id_fk": {
+          "name": "Vienti_kohdennus_Kohdennus_id_fk",
+          "tableFrom": "Vienti",
+          "tableTo": "Kohdennus",
+          "columnsFrom": [
+            "kohdennus"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "Vienti_kumppani_Kumppani_id_fk": {
+          "name": "Vienti_kumppani_Kumppani_id_fk",
+          "tableFrom": "Vienti",
+          "tableTo": "Kumppani",
+          "columnsFrom": [
+            "kumppani"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "debit_xor_kredit": {
+          "name": "debit_xor_kredit",
+          "value": "\"Vienti\".\"debetsnt\" = 0 OR \"Vienti\".\"kreditsnt\" = 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

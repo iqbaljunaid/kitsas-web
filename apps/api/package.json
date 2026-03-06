@@ -1,0 +1,47 @@
+{
+  "name": "@kitsas/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.726.1",
+    "@aws-sdk/s3-request-presigner": "^3.726.1",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/jwt": "^9.0.3",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/rate-limit": "^10.2.2",
+    "@fastify/websocket": "^11.0.2",
+    "@kitsas/domain": "workspace:*",
+    "@kitsas/tilikartat": "workspace:*",
+    "archiver": "^7.0.1",
+    "argon2": "^0.43.0",
+    "bwip-js": "^4.8.0",
+    "drizzle-orm": "^0.39.3",
+    "fastify": "^5.2.1",
+    "fastify-plugin": "^5.1.0",
+    "pdfkit": "^0.17.2",
+    "postgres": "^3.4.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/archiver": "^7.0.0",
+    "@types/bwip-js": "^3.2.3",
+    "@types/node": "^22.10.7",
+    "@types/pdfkit": "^0.17.5",
+    "drizzle-kit": "^0.30.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
