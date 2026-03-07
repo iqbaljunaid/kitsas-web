@@ -2,7 +2,7 @@
  * AloitusSivu — kirjanpidon valinta kirjautumisen jälkeen
  */
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { api } from "../../api/client.js";
 import { useAuthStore } from "../../stores/authStore.js";
 
@@ -15,7 +15,7 @@ interface KirjanpitoRivi {
 
 export function AloitusSivu() {
   const navigate = useNavigate();
-  const { email, kirjauduUlos, asetaKirjanpito } = useAuthStore();
+  const { email, kirjauduUlos, isAdmin, asetaKirjanpito } = useAuthStore();
 
   const { data: kirjanpidot, isLoading } = useQuery({
     queryKey: ["books"],
@@ -37,6 +37,14 @@ export function AloitusSivu() {
         <h1 className="text-xl font-bold text-kitsas-700">Kitsas</h1>
         <div className="flex items-center gap-4">
           <span className="text-sm text-gray-500">{email}</span>
+          {isAdmin && (
+            <NavLink
+              to="/admin"
+              className="text-sm text-kitsas-600 hover:text-kitsas-800 font-medium"
+            >
+              Admin
+            </NavLink>
+          )}
           <button
             onClick={kirjauduUlos}
             className="text-sm text-gray-600 hover:text-gray-900"
@@ -47,7 +55,8 @@ export function AloitusSivu() {
       </header>
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-12">
-        <h2 className="text-2xl font-semibold mb-6">Select ledger</h2>
+        <h2 className="text-2xl font-semibold mb-2">Select ledger</h2>
+        <p className="text-gray-500 text-sm mb-6">Choose a ledger to start working.</p>
 
         {isLoading && (
           <p className="text-gray-500">Loading ledgers...</p>

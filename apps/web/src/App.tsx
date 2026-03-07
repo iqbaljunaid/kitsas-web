@@ -25,7 +25,9 @@ import { AlvSivu } from "./components/alv/AlvSivu.js";
 import { ArkistoSivu } from "./components/arkisto/ArkistoSivu.js";
 import { MaaritySivu } from "./components/maaritys/MaaritySivu.js";
 import { KumppaniSivu } from "./components/kumppanit/KumppaniSivu.js";
+import { TuotteetSivu } from "./components/tuotteet/TuotteetSivu.js";
 import { AdminSivu } from "./components/admin/AdminSivu.js";
+import { AdminShell } from "./components/shared/AdminShell.js";
 
 function SuojattuReitti() {
   const token = useAuthStore((s) => s.token);
@@ -37,7 +39,11 @@ function AdminReitti() {
   const { token, isAdmin } = useAuthStore();
   if (!token) return <Navigate to="/kirjaudu" replace />;
   if (!isAdmin) return <Navigate to="/" replace />;
-  return <Outlet />;
+  return (
+    <AdminShell>
+      <Outlet />
+    </AdminShell>
+  );
 }
 
 function KirjanpitoReitti() {
@@ -121,6 +127,7 @@ export function App() {
           <Route path="/arkisto" element={<ArkistoSivu />} />
           <Route path="/maaritys" element={<MaaritySivu />} />
           <Route path="/kumppanit" element={<KumppaniSivu />} />
+          <Route path="/tuotteet" element={<TuotteetSivu />} />
         </Route>
 
         {/* Admin — vaatii isAdmin-lipun, ei kirjanpitoa */}

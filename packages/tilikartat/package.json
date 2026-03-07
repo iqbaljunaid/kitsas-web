@@ -12,6 +12,9 @@
     "./yhdistys/raportit": "./yhdistys/raportit.json",
     "./asoy/tilit": "./asoy/tilit.json",
     "./asoy/asetukset": "./asoy/asetukset.json",
-    "./asoy/raportit": "./asoy/raportit.json"
+    "./asoy/raportit": "./asoy/raportit.json",
+    "./yksityistalous/tilit": "./yksityistalous/tilit.json",
+    "./yksityistalous/asetukset": "./yksityistalous/asetukset.json",
+    "./yksityistalous/raportit": "./yksityistalous/raportit.json"
   }
 }

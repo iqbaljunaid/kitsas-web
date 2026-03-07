@@ -5,6 +5,7 @@ const NAVIGAATIO = [
     { polku: "/kirjaus", nimi: "Journal entry", ikoni: "✏️" },
     { polku: "/selaus", nimi: "Browse", ikoni: "🔍" },
     { polku: "/laskutus", nimi: "Invoicing", ikoni: "📄" },
+    { polku: "/tuotteet", nimi: "Products", ikoni: "📦" },
     { polku: "/alv", nimi: "VAT", ikoni: "🧾" },
     { polku: "/raportti", nimi: "Reports", ikoni: "📊" },
     { polku: "/arkisto", nimi: "Archive", ikoni: "📁" },

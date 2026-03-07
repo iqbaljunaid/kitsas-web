@@ -18,6 +18,7 @@ const raporttikartat: Record<string, Record<string, RaporttiMaaritelma>> = {
   yritys: require("@kitsas/tilikartat/yritys/raportit") as Record<string, RaporttiMaaritelma>,
   yhdistys: require("@kitsas/tilikartat/yhdistys/raportit") as Record<string, RaporttiMaaritelma>,
   asoy: require("@kitsas/tilikartat/asoy/raportit") as Record<string, RaporttiMaaritelma>,
+  yksityistalous: require("@kitsas/tilikartat/yksityistalous/raportit") as Record<string, RaporttiMaaritelma>,
 };
 
 interface RaporttiMaaritelma {

@@ -1,0 +1,141 @@
+[
+  { "numero": 1441, "tyyppi": "H1", "nimi": { "fi": "VARALLISUUS", "sv": "TILLGÅNGAR", "en": "ASSETS" } },
+
+  { "numero": 1441, "tyyppi": "H2", "nimi": { "fi": "Sijoitukset", "sv": "Placeringar", "en": "Investments" } },
+  { "numero": 1441, "tyyppi": "A",  "nimi": { "fi": "Osakkeet ja osuudet", "sv": "Aktier och andelar", "en": "Stocks and shares" } },
+  { "numero": 1450, "tyyppi": "A",  "nimi": { "fi": "Rahasto-osuudet", "sv": "Fondandelar", "en": "Fund units" } },
+  { "numero": 1460, "tyyppi": "A",  "nimi": { "fi": "Joukkovelkakirjat", "sv": "Obligationer", "en": "Bonds" } },
+  { "numero": 1480, "tyyppi": "A",  "nimi": { "fi": "Muut sijoitukset", "sv": "Övriga placeringar", "en": "Other investments" } },
+
+  { "numero": 1750, "tyyppi": "H2", "nimi": { "fi": "Saamiset", "sv": "Fordringar", "en": "Receivables" } },
+  { "numero": 1750, "tyyppi": "A",  "nimi": { "fi": "Saamiset", "sv": "Fordringar", "en": "Receivables" } },
+  { "numero": 1800, "tyyppi": "A",  "nimi": { "fi": "Muut saamiset", "sv": "Övriga fordringar", "en": "Other receivables" } },
+
+  { "numero": 1900, "tyyppi": "H2", "nimi": { "fi": "Rahat ja pankkisaamiset", "sv": "Kassa och bank", "en": "Cash at bank and in hand" } },
+  { "numero": 1900, "tyyppi": "A",  "nimi": { "fi": "Käteinen", "sv": "Kontanter", "en": "Cash" } },
+  { "numero": 1910, "tyyppi": "A",  "nimi": { "fi": "Pankkitili 1", "sv": "Bankkonto 1", "en": "Bank account 1" } },
+  { "numero": 1920, "tyyppi": "A",  "nimi": { "fi": "Pankkitili 2", "sv": "Bankkonto 2", "en": "Bank account 2" } },
+
+  { "numero": 2251, "tyyppi": "H1", "nimi": { "fi": "VELAT JA OMA PÄÄOMA", "sv": "SKULDER OCH EGET KAPITAL", "en": "LIABILITIES AND EQUITY" } },
+
+  { "numero": 2251, "tyyppi": "H2", "nimi": { "fi": "Oma pääoma", "sv": "Eget kapital", "en": "Equity" } },
+  { "numero": 2251, "tyyppi": "BE", "nimi": { "fi": "Edellisten tilikausien voitto (tappio)", "sv": "Vinst/förlust från tidigare perioder", "en": "Prior period earnings" } },
+
+  { "numero": 2621, "tyyppi": "H2", "nimi": { "fi": "Lainat ja ostovelat", "sv": "Lån och leverantörsskulder", "en": "Loans and trade payables" } },
+  { "numero": 2621, "tyyppi": "B",  "nimi": { "fi": "Asuntolaina", "sv": "Bostadslån", "en": "Home loan" } },
+  { "numero": 2630, "tyyppi": "B",  "nimi": { "fi": "Autolaina", "sv": "Billån", "en": "Car loan" } },
+  { "numero": 2640, "tyyppi": "B",  "nimi": { "fi": "Kulutusluotto", "sv": "Konsumtionskredit", "en": "Consumer credit" } },
+  { "numero": 2650, "tyyppi": "B",  "nimi": { "fi": "Luottokorttisaldo", "sv": "Kreditkortsaldo", "en": "Credit card balance" } },
+  { "numero": 2900, "tyyppi": "B",  "nimi": { "fi": "Muut velat", "sv": "Övriga skulder", "en": "Other liabilities" } },
+
+  { "numero": 3000, "tyyppi": "H1", "nimi": { "fi": "TULOT", "sv": "INKOMSTER", "en": "INCOME" } },
+
+  { "numero": 3000, "tyyppi": "H2", "nimi": { "fi": "Palkka ja päivärahat", "sv": "Lön och dagpenningar", "en": "Salary and allowances" } },
+  { "numero": 3000, "tyyppi": "C",  "nimi": { "fi": "Palkkatulot", "sv": "Löneinkomster", "en": "Salary income" } },
+  { "numero": 3010, "tyyppi": "C",  "nimi": { "fi": "Sairauspäiväraha", "sv": "Sjukdagpenning", "en": "Sickness allowance" } },
+  { "numero": 3020, "tyyppi": "C",  "nimi": { "fi": "Vanhempainraha", "sv": "Föräldrapenning", "en": "Parental allowance" } },
+  { "numero": 3090, "tyyppi": "C",  "nimi": { "fi": "Muut päivärahat", "sv": "Övriga dagpenningar", "en": "Other allowances" } },
+
+  { "numero": 3100, "tyyppi": "H2", "nimi": { "fi": "Sijoitustulot", "sv": "Kapitalinkomster", "en": "Investment income" } },
+  { "numero": 3100, "tyyppi": "C",  "nimi": { "fi": "Osinkotuotot", "sv": "Dividendinkomster", "en": "Dividend income" } },
+  { "numero": 3110, "tyyppi": "C",  "nimi": { "fi": "Korkotuotot", "sv": "Ränteinkomster", "en": "Interest income" } },
+  { "numero": 3120, "tyyppi": "C",  "nimi": { "fi": "Myyntivoitot", "sv": "Försäljningsvinster", "en": "Capital gains" } },
+  { "numero": 3130, "tyyppi": "C",  "nimi": { "fi": "Vuokratuotot", "sv": "Hyresinkomster", "en": "Rental income" } },
+
+  { "numero": 3200, "tyyppi": "H2", "nimi": { "fi": "Muut tulot", "sv": "Övriga inkomster", "en": "Other income" } },
+  { "numero": 3200, "tyyppi": "C",  "nimi": { "fi": "Sosiaalietuudet", "sv": "Sociala förmåner", "en": "Social benefits" } },
+  { "numero": 3900, "tyyppi": "C",  "nimi": { "fi": "Muut tulot", "sv": "Övriga inkomster", "en": "Other income" } },
+
+  { "numero": 4000, "tyyppi": "H1", "nimi": { "fi": "MENOT", "sv": "UTGIFTER", "en": "EXPENSES" } },
+
+  { "numero": 4000, "tyyppi": "H2", "nimi": { "fi": "Asuminen", "sv": "Boende", "en": "Housing" } },
+  { "numero": 4000, "tyyppi": "D",  "nimi": { "fi": "Vuokra", "sv": "Hyra", "en": "Rent" } },
+  { "numero": 4010, "tyyppi": "D",  "nimi": { "fi": "Asuntolainan korko", "sv": "Ränta på bostadslån", "en": "Mortgage interest" } },
+  { "numero": 4020, "tyyppi": "D",  "nimi": { "fi": "Yhtiövastike", "sv": "Bolagsavgift", "en": "Housing company charge" } },
+  { "numero": 4030, "tyyppi": "D",  "nimi": { "fi": "Vesimaksu", "sv": "Vattenavgift", "en": "Water fee" } },
+  { "numero": 4040, "tyyppi": "D",  "nimi": { "fi": "Sähkö", "sv": "El", "en": "Electricity" } },
+  { "numero": 4050, "tyyppi": "D",  "nimi": { "fi": "Lämmitys", "sv": "Uppvärmning", "en": "Heating" } },
+  { "numero": 4060, "tyyppi": "D",  "nimi": { "fi": "Muut asumiskulut", "sv": "Övriga boendekostnader", "en": "Other housing costs" } },
+
+  { "numero": 4100, "tyyppi": "H2", "nimi": { "fi": "Elintarvikkeet", "sv": "Livsmedel", "en": "Food and drink" } },
+  { "numero": 4100, "tyyppi": "D",  "nimi": { "fi": "Ruokaostokset", "sv": "Matinköp", "en": "Grocery shopping" } },
+  { "numero": 4110, "tyyppi": "D",  "nimi": { "fi": "Ravintolat", "sv": "Restauranger", "en": "Restaurants" } },
+  { "numero": 4120, "tyyppi": "D",  "nimi": { "fi": "Kahvilat", "sv": "Kaféer", "en": "Cafes" } },
+  { "numero": 4200, "tyyppi": "D",  "nimi": { "fi": "Alkoholi", "sv": "Alkohol", "en": "Alcohol" } },
+
+  { "numero": 4300, "tyyppi": "H2", "nimi": { "fi": "Harrastukset", "sv": "Hobbyer", "en": "Hobbies" } },
+  { "numero": 4300, "tyyppi": "D",  "nimi": { "fi": "Harrastusvälineet", "sv": "Hobbyutrustning", "en": "Hobby equipment" } },
+  { "numero": 4310, "tyyppi": "D",  "nimi": { "fi": "Harrastusmaksut", "sv": "Hobbyavgifter", "en": "Hobby fees" } },
+
+  { "numero": 4400, "tyyppi": "H2", "nimi": { "fi": "Toimistotarvikkeet", "sv": "Kontorsmaterial", "en": "Office supplies" } },
+  { "numero": 4400, "tyyppi": "D",  "nimi": { "fi": "Toimistotarvikkeet", "sv": "Kontorsmaterial", "en": "Office supplies" } },
+
+  { "numero": 4500, "tyyppi": "H2", "nimi": { "fi": "Kotitalous", "sv": "Hushåll", "en": "Household" } },
+  { "numero": 4500, "tyyppi": "D",  "nimi": { "fi": "Kodinkoneet", "sv": "Hushållsmaskiner", "en": "Home appliances" } },
+  { "numero": 4510, "tyyppi": "D",  "nimi": { "fi": "Siivoustarvikkeet", "sv": "Städmaterial", "en": "Cleaning supplies" } },
+  { "numero": 4520, "tyyppi": "D",  "nimi": { "fi": "Kodin tarvikkeet", "sv": "Hushållsartiklar", "en": "Household items" } },
+  { "numero": 4530, "tyyppi": "D",  "nimi": { "fi": "Puutarha", "sv": "Trädgård", "en": "Garden" } },
+
+  { "numero": 4550, "tyyppi": "H2", "nimi": { "fi": "Sisustus", "sv": "Inredning", "en": "Home furnishings" } },
+  { "numero": 4550, "tyyppi": "D",  "nimi": { "fi": "Huonekalut", "sv": "Möbler", "en": "Furniture" } },
+  { "numero": 4560, "tyyppi": "D",  "nimi": { "fi": "Tekstiilit", "sv": "Textilier", "en": "Textiles" } },
+  { "numero": 4570, "tyyppi": "D",  "nimi": { "fi": "Sisustustavarat", "sv": "Inredningsartiklar", "en": "Decorative items" } },
+
+  { "numero": 4600, "tyyppi": "H2", "nimi": { "fi": "Kosmetiikka", "sv": "Kosmetika", "en": "Cosmetics" } },
+  { "numero": 4600, "tyyppi": "D",  "nimi": { "fi": "Kosmetiikka ja hygienia", "sv": "Kosmetika och hygien", "en": "Cosmetics and hygiene" } },
+  { "numero": 4610, "tyyppi": "D",  "nimi": { "fi": "Hiustenhoito", "sv": "Hårvård", "en": "Hair care" } },
+
+  { "numero": 4700, "tyyppi": "H2", "nimi": { "fi": "Koulutus", "sv": "Utbildning", "en": "Education" } },
+  { "numero": 4700, "tyyppi": "D",  "nimi": { "fi": "Koulumaksut", "sv": "Skolavgifter", "en": "School fees" } },
+  { "numero": 4710, "tyyppi": "D",  "nimi": { "fi": "Koulutarvikkeet", "sv": "Skolmaterial", "en": "School supplies" } },
+  { "numero": 4720, "tyyppi": "D",  "nimi": { "fi": "Kurssit ja koulutukset", "sv": "Kurser och utbildningar", "en": "Courses and training" } },
+
+  { "numero": 4800, "tyyppi": "H2", "nimi": { "fi": "Lehdet ja kirjallisuus", "sv": "Tidningar och litteratur", "en": "Magazines and literature" } },
+  { "numero": 4800, "tyyppi": "D",  "nimi": { "fi": "Ammattilehdet", "sv": "Facktidskrifter", "en": "Professional magazines" } },
+  { "numero": 4810, "tyyppi": "D",  "nimi": { "fi": "Tietosanakirjat ja hakuteokset", "sv": "Uppslagsböcker", "en": "Encyclopedias and reference books" } },
+  { "numero": 4820, "tyyppi": "D",  "nimi": { "fi": "Sanomalehdet", "sv": "Dagstidningar", "en": "Newspapers" } },
+
+  { "numero": 4900, "tyyppi": "H2", "nimi": { "fi": "Lemmikit", "sv": "Husdjur", "en": "Pets" } },
+  { "numero": 4900, "tyyppi": "D",  "nimi": { "fi": "Lemmikkikulut", "sv": "Husdjurskostnader", "en": "Pet expenses" } },
+  { "numero": 4910, "tyyppi": "D",  "nimi": { "fi": "Eläinlääkäri", "sv": "Veterinär", "en": "Veterinary" } },
+
+  { "numero": 5000, "tyyppi": "H2", "nimi": { "fi": "Matkakulut", "sv": "Resekostnader", "en": "Travel expenses" } },
+  { "numero": 5000, "tyyppi": "D",  "nimi": { "fi": "Julkinen liikenne", "sv": "Kollektivtrafik", "en": "Public transport" } },
+  { "numero": 5010, "tyyppi": "D",  "nimi": { "fi": "Polttoaine", "sv": "Bränsle", "en": "Fuel" } },
+  { "numero": 5020, "tyyppi": "D",  "nimi": { "fi": "Auton huolto", "sv": "Bilservice", "en": "Car maintenance" } },
+  { "numero": 5030, "tyyppi": "D",  "nimi": { "fi": "Lomamatkat", "sv": "Semesterresor", "en": "Holiday travel" } },
+
+  { "numero": 5100, "tyyppi": "H2", "nimi": { "fi": "Puhelin ja tietoliikenne", "sv": "Telefon och datatrafik", "en": "Phone and communications" } },
+  { "numero": 5100, "tyyppi": "D",  "nimi": { "fi": "Puhelin", "sv": "Telefon", "en": "Phone" } },
+  { "numero": 5110, "tyyppi": "D",  "nimi": { "fi": "Internet", "sv": "Internet", "en": "Internet" } },
+  { "numero": 5120, "tyyppi": "D",  "nimi": { "fi": "Televisio ja suoratoistopalvelut", "sv": "TV och streamingtjänster", "en": "TV and streaming services" } },
+
+  { "numero": 5200, "tyyppi": "H2", "nimi": { "fi": "Rahoituskulut", "sv": "Finanskostnader", "en": "Financial expenses" } },
+  { "numero": 5200, "tyyppi": "D",  "nimi": { "fi": "Pankkikulut", "sv": "Bankkostnader", "en": "Bank charges" } },
+  { "numero": 5210, "tyyppi": "D",  "nimi": { "fi": "Luoton korot", "sv": "Krediträntor", "en": "Loan interest" } },
+  { "numero": 5220, "tyyppi": "D",  "nimi": { "fi": "Muut rahoituskulut", "sv": "Övriga finanskostnader", "en": "Other financial expenses" } },
+
+  { "numero": 5300, "tyyppi": "H2", "nimi": { "fi": "Sairauskulut", "sv": "Sjukvård", "en": "Healthcare" } },
+  { "numero": 5300, "tyyppi": "D",  "nimi": { "fi": "Lääkärikulut", "sv": "Läkarkostnader", "en": "Medical expenses" } },
+  { "numero": 5310, "tyyppi": "D",  "nimi": { "fi": "Lääkkeet", "sv": "Mediciner", "en": "Medicines" } },
+  { "numero": 5320, "tyyppi": "D",  "nimi": { "fi": "Hammashoito", "sv": "Tandvård", "en": "Dental care" } },
+  { "numero": 5330, "tyyppi": "D",  "nimi": { "fi": "Silmälasit ja linssit", "sv": "Glasögon och linser", "en": "Glasses and lenses" } },
+
+  { "numero": 5400, "tyyppi": "H2", "nimi": { "fi": "Vaatetus", "sv": "Kläder", "en": "Clothing" } },
+  { "numero": 5400, "tyyppi": "D",  "nimi": { "fi": "Vaatteet", "sv": "Kläder", "en": "Clothes" } },
+  { "numero": 5410, "tyyppi": "D",  "nimi": { "fi": "Kengät ja asusteet", "sv": "Skor och accessoarer", "en": "Shoes and accessories" } },
+
+  { "numero": 5500, "tyyppi": "H2", "nimi": { "fi": "Vakuutukset", "sv": "Försäkringar", "en": "Insurance" } },
+  { "numero": 5500, "tyyppi": "D",  "nimi": { "fi": "Henkilövakuutus", "sv": "Personförsäkring", "en": "Personal insurance" } },
+  { "numero": 5510, "tyyppi": "D",  "nimi": { "fi": "Ajoneuvovakuutus", "sv": "Fordonsförsäkring", "en": "Vehicle insurance" } },
+  { "numero": 5520, "tyyppi": "D",  "nimi": { "fi": "Muu vakuutus", "sv": "Övrig försäkring", "en": "Other insurance" } },
+
+  { "numero": 5600, "tyyppi": "H2", "nimi": { "fi": "Vapaa-aika", "sv": "Fritid", "en": "Leisure" } },
+  { "numero": 5600, "tyyppi": "D",  "nimi": { "fi": "Viihde-elektroniikka", "sv": "Underhållningselektronik", "en": "Consumer electronics" } },
+  { "numero": 5610, "tyyppi": "D",  "nimi": { "fi": "Elokuvat ja konsertit", "sv": "Filmer och konserter", "en": "Movies and concerts" } },
+  { "numero": 5620, "tyyppi": "D",  "nimi": { "fi": "Kirjat ja pelit", "sv": "Böcker och spel", "en": "Books and games" } },
+  { "numero": 5630, "tyyppi": "D",  "nimi": { "fi": "Liikunta", "sv": "Motion", "en": "Sports" } },
+
+  { "numero": 5900, "tyyppi": "H2", "nimi": { "fi": "Muut menot", "sv": "Övriga utgifter", "en": "Other expenses" } },
+  { "numero": 5990, "tyyppi": "D",  "nimi": { "fi": "Muut menot", "sv": "Övriga utgifter", "en": "Other expenses" } }
+]

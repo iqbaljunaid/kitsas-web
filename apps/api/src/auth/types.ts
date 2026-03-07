@@ -17,5 +17,5 @@ export interface JwtPayload {
 export interface KirjanpitoInfo {
   id: string;
   nimi: string;
-  tyyppi: "yritys" | "yhdistys" | "asoy";
+  tyyppi: "yritys" | "yhdistys" | "asoy" | "yksityistalous";
 }

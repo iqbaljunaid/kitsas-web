@@ -1560,6 +1560,7 @@
     "Selaus":        { "sv": "Bläddra",              "en": "Browse" },
     "Laskutus":      { "sv": "Fakturering",           "en": "Invoicing" },
     "Kumppanit":     { "sv": "Partners",              "en": "Partners" },
+    "Tuotteet":      { "sv": "Produkter",             "en": "Products" },
     "Arkisto":       { "sv": "Arkiv",                 "en": "Archive" },
     "Kierto":        { "sv": "Arbetsflöde",           "en": "Workflow" },
     "Asetukset":     { "sv": "Inställningar",         "en": "Settings" },

@@ -22,6 +22,7 @@ import { TositeTila } from "@kitsas/domain";
 import { useAuthStore } from "../../stores/authStore.js";
 import { api } from "../../api/client.js";
 import { KumppaniHaku } from "../shared/KumppaniHaku.js";
+import { useTuotteet, parseTuoteJson } from "../../api/tuotteet.js";
 
 const ALV_VAIHTOEHDOT = [0, 10, 14, 24, 25.5];
 
@@ -31,7 +32,7 @@ type FormData = {
   otsikko: string;
   viite: string;
   kumppaniId: string;
-  rivit: { selite: string; myyntikpl: string; ahinta: string; alvprosentti: string }[];
+  rivit: { selite: string; myyntikpl: string; ahinta: string; alvprosentti: string; tuote?: number }[];
 };
 
 function today(): string {
@@ -65,6 +66,7 @@ export function LaskuLomake() {
   const bookId = useAuthStore((s) => s.bookId) ?? "";
 
   const { data: olemassa, isLoading } = useMyyntilasku(id);
+  const { data: tuotteet = [] } = useTuotteet();
   const uusiMutation = useUusiLaskuMutation();
   const paivitaMutation = usePaivitaLaskuMutation();
   const lahetaMutation = useLahetaLaskuMutation();
@@ -99,6 +101,7 @@ export function LaskuLomake() {
                 myyntikpl: String(r.myyntikpl ?? 1),
                 ahinta: String(r.ahinta ?? 0),
                 alvprosentti: String(r.alvprosentti ?? 24),
+                tuote: r.tuote,
               }))
             : [{ selite: "", myyntikpl: "1", ahinta: "0", alvprosentti: "24" }],
       });
@@ -122,6 +125,7 @@ export function LaskuLomake() {
       myyntikpl: parseFloat(r.myyntikpl) || 1,
       ahinta: parseFloat(r.ahinta) || 0,
       alvprosentti: parseFloat(r.alvprosentti) || 0,
+      tuote: r.tuote,
     })),
   });
 
@@ -309,6 +313,7 @@ export function LaskuLomake() {
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b">
                 <tr>
+                  <th className="text-left px-3 py-2 font-medium text-gray-600 w-32">Product</th>
                   <th className="text-left px-3 py-2 font-medium text-gray-600">Description</th>
                   <th className="text-right px-3 py-2 font-medium text-gray-600 w-20">Qty</th>
                   <th className="text-right px-3 py-2 font-medium text-gray-600 w-28">Unit price €</th>
@@ -326,6 +331,30 @@ export function LaskuLomake() {
                   const total = kpl * hinta * (1 + alvp / 100);
                   return (
                     <tr key={field.id} className="border-b">
+                      <td className="px-2 py-1.5">
+                        <select
+                          className="w-full text-xs border rounded px-1 py-1 focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+                          value={watch(`rivit.${idx}.tuote`) ?? ""}
+                          onChange={(e) => {
+                            const idNum = parseInt(e.target.value, 10);
+                            const found = tuotteet.find((t) => t.id === idNum);
+                            if (found) {
+                              const tj = parseTuoteJson(found);
+                              setValue(`rivit.${idx}.selite`, found.nimike ?? "");
+                              setValue(`rivit.${idx}.ahinta`, String(tj.hinta ?? 0));
+                              setValue(`rivit.${idx}.alvprosentti`, String(tj.alvprosentti ?? 0));
+                              setValue(`rivit.${idx}.tuote`, found.id);
+                            } else {
+                              setValue(`rivit.${idx}.tuote`, undefined);
+                            }
+                          }}
+                        >
+                          <option value="">—</option>
+                          {tuotteet.map((t) => (
+                            <option key={t.id} value={t.id}>{t.nimike}</option>
+                          ))}
+                        </select>
+                      </td>
                       <td className="px-2 py-1.5">
                         <input
                           {...register(`rivit.${idx}.selite`)}
@@ -382,7 +411,7 @@ export function LaskuLomake() {
               </tbody>
               <tfoot className="bg-gray-50 border-t">
                 <tr>
-                  <td colSpan={4} className="px-3 py-2 text-right text-sm text-gray-500">
+                  <td colSpan={5} className="px-3 py-2 text-right text-sm text-gray-500">
                     Subtotal (excl. VAT)
                   </td>
                   <td className="px-3 py-2 text-right font-mono text-sm">
@@ -391,7 +420,7 @@ export function LaskuLomake() {
                   <td />
                 </tr>
                 <tr>
-                  <td colSpan={4} className="px-3 py-2 text-right text-sm text-gray-500">
+                  <td colSpan={5} className="px-3 py-2 text-right text-sm text-gray-500">
                     VAT
                   </td>
                   <td className="px-3 py-2 text-right font-mono text-sm">
@@ -400,7 +429,7 @@ export function LaskuLomake() {
                   <td />
                 </tr>
                 <tr>
-                  <td colSpan={4} className="px-3 py-2 text-right text-sm font-semibold text-gray-700">
+                  <td colSpan={5} className="px-3 py-2 text-right text-sm font-semibold text-gray-700">
                     Total (incl. VAT)
                   </td>
                   <td className="px-3 py-2 text-right font-mono font-semibold">

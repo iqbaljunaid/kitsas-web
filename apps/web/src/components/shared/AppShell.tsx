@@ -11,6 +11,7 @@ const NAVIGAATIO = [
   { polku: "/selaus",    nimiAvain: "Selaus",    ikoni: "🔍" },
   { polku: "/laskutus",  nimiAvain: "Laskutus",  ikoni: "📄" },
   { polku: "/kumppanit", nimiAvain: "Kumppanit", ikoni: "🤝" },
+  { polku: "/tuotteet",  nimiAvain: "Tuotteet",  ikoni: "📦" },
   { polku: "/alv",       nimiAvain: "Alv",       ikoni: "🧾" },
   { polku: "/raportti",  nimiAvain: "Raportit",  ikoni: "📊" },
   { polku: "/arkisto",   nimiAvain: "Arkisto",   ikoni: "📁" },

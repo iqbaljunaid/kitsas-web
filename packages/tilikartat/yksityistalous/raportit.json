@@ -1,0 +1,99 @@
+{
+  "tulos/yleinen": {
+    "nimi": {
+      "fi": "Tulojen ja menojen laskelma",
+      "sv": "Inkomst- och utgiftsberäkning",
+      "en": "Income and expense statement"
+    },
+    "muoto": {
+      "fi": "Yksityistalous",
+      "sv": "Privatfinanser",
+      "en": "Personal finance"
+    },
+    "rivit": [
+      { "fi": "TULOT", "sv": "INKOMSTER", "en": "INCOME", "M": "bold" },
+      { "fi": "Palkka", "sv": "Lön", "en": "Salary",
+        "L": "300 *", "S": 1 },
+      { "fi": "Päivärahat", "sv": "Dagpenningar", "en": "Allowances",
+        "L": "301..309 *", "S": 1 },
+      { "fi": "Sijoitustulot", "sv": "Kapitalinkomster", "en": "Investment income",
+        "L": "31 *", "S": 1 },
+      { "fi": "Muut tulot", "sv": "Övriga inkomster", "en": "Other income",
+        "L": "32..39 *", "S": 1 },
+      { "fi": "Tulot yhteensä", "sv": "Inkomster sammanlagt", "en": "Total income",
+        "L": "3", "M": "bold" },
+      { "fi": "MENOT", "sv": "UTGIFTER", "en": "EXPENSES", "M": "bold" },
+      { "fi": "Asuminen", "sv": "Boende", "en": "Housing",
+        "L": "40 *", "S": 1, "V": 1 },
+      { "fi": "Elintarvikkeet", "sv": "Livsmedel", "en": "Food and drink",
+        "L": "41..42 *", "S": 1, "V": 1 },
+      { "fi": "Harrastukset", "sv": "Hobbyer", "en": "Hobbies",
+        "L": "43 *", "S": 1, "V": 1 },
+      { "fi": "Toimistotarvikkeet", "sv": "Kontorsmaterial", "en": "Office supplies",
+        "L": "44 *", "S": 1, "V": 1 },
+      { "fi": "Kotitalous", "sv": "Hushåll", "en": "Household",
+        "L": "450..454 *", "S": 1, "V": 1 },
+      { "fi": "Sisustus", "sv": "Inredning", "en": "Home furnishings",
+        "L": "455..459 *", "S": 1, "V": 1 },
+      { "fi": "Kosmetiikka", "sv": "Kosmetika", "en": "Cosmetics",
+        "L": "46 *", "S": 1, "V": 1 },
+      { "fi": "Koulutus", "sv": "Utbildning", "en": "Education",
+        "L": "47 *", "S": 1, "V": 1 },
+      { "fi": "Lehdet ja kirjallisuus", "sv": "Tidningar och litteratur", "en": "Magazines and literature",
+        "L": "48 *", "S": 1, "V": 1 },
+      { "fi": "Lemmikit", "sv": "Husdjur", "en": "Pets",
+        "L": "49 *", "S": 1, "V": 1 },
+      { "fi": "Matkakulut", "sv": "Resekostnader", "en": "Travel expenses",
+        "L": "50 *", "S": 1, "V": 1 },
+      { "fi": "Puhelin ja tietoliikenne", "sv": "Telefon och datatrafik", "en": "Phone and communications",
+        "L": "51 *", "S": 1, "V": 1 },
+      { "fi": "Rahoituskulut", "sv": "Finanskostnader", "en": "Financial expenses",
+        "L": "52 *", "S": 1, "V": 1 },
+      { "fi": "Sairauskulut", "sv": "Sjukvård", "en": "Healthcare",
+        "L": "53 *", "S": 1, "V": 1 },
+      { "fi": "Vaatetus", "sv": "Kläder", "en": "Clothing",
+        "L": "54 *", "S": 1, "V": 1 },
+      { "fi": "Vakuutukset", "sv": "Försäkringar", "en": "Insurance",
+        "L": "55 *", "S": 1, "V": 1 },
+      { "fi": "Vapaa-aika", "sv": "Fritid", "en": "Leisure",
+        "L": "56 *", "S": 1, "V": 1 },
+      { "fi": "Muut menot", "sv": "Övriga utgifter", "en": "Other expenses",
+        "L": "59 *", "S": 1, "V": 1 },
+      { "fi": "Menot yhteensä", "sv": "Utgifter sammanlagt", "en": "Total expenses",
+        "L": "4..5", "M": "bold", "V": 1 },
+      { "fi": "TILIKAUDEN VOITTO (TAPPIO)", "sv": "RÄKENSKAPSPERIODENS RESULTAT", "en": "SURPLUS (DEFICIT) FOR THE PERIOD",
+        "L": "3..5", "M": "bold" }
+    ]
+  },
+  "tase/yleinen": {
+    "nimi": {
+      "fi": "Varallisuuslaskelma",
+      "sv": "Förmögenhetsberäkning",
+      "en": "Net worth statement"
+    },
+    "muoto": {
+      "fi": "Yksityistalous",
+      "sv": "Privatfinanser",
+      "en": "Personal finance"
+    },
+    "rivit": [
+      { "fi": "VARALLISUUS", "sv": "TILLGÅNGAR", "en": "ASSETS", "M": "bold" },
+      { "fi": "Sijoitukset", "sv": "Placeringar", "en": "Investments",
+        "L": "1441..1499 *", "S": 1 },
+      { "fi": "Saamiset", "sv": "Fordringar", "en": "Receivables",
+        "L": "1750..1800 *", "S": 1 },
+      { "fi": "Rahat ja pankkisaamiset", "sv": "Kassa och bank", "en": "Cash at bank and in hand",
+        "L": "19 *", "S": 1 },
+      { "fi": "Varallisuus yhteensä", "sv": "Tillgångar sammanlagt", "en": "Total assets",
+        "L": "1441..1999", "M": "bold" },
+      { "fi": "VELAT JA OMA PÄÄOMA", "sv": "SKULDER OCH EGET KAPITAL", "en": "LIABILITIES AND EQUITY",
+        "M": "bold", "V": 2 },
+      { "fi": "Edellisten tilikausien voitto (tappio)", "sv": "Vinst/förlust från tidigare perioder", "en": "Prior period earnings",
+        "L": "2251..2619 *", "S": 1 },
+      { "fi": "Lainat ja ostovelat", "sv": "Lån och leverantörsskulder", "en": "Loans and trade payables",
+        "L": "2621..2999 *", "S": 1, "V": 1 },
+      { "fi": "Velat yhteensä", "sv": "Skulder sammanlagt", "en": "Total liabilities",
+        "L": "2621..2999", "M": "bold", "V": 1 }
+    ]
+  }
+}

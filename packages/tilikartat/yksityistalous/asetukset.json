@@ -1,0 +1,58 @@
+{
+  "kielet": {
+    "fi": { "fi": "suomi",    "sv": "finska",   "en": "Finnish" },
+    "sv": { "fi": "ruotsi",   "sv": "svenska",  "en": "Swedish" },
+    "en": { "fi": "englanti", "sv": "engelska", "en": "English" }
+  },
+  "kieli": "fi",
+  "tpkieli": "fi",
+  "muodot": {
+    "yksityis": {
+      "fi": "Yksityistalous",
+      "sv": "Privatfinanser",
+      "en": "Personal finance"
+    }
+  },
+  "laajuudet": {
+    "1": { "fi": "Kaikki tilit", "sv": "Alla konton", "en": "All accounts" }
+  },
+  "laajuus": "1",
+  "tositesarjat": {
+    "0":    "X",
+    "300":  "T",
+    "400":  "M",
+    "*":    "KT",
+    "K":    "K"
+  },
+  "maksutavat+": [
+    {
+      "fi": "Käteinen", "sv": "Kontant", "en": "Cash",
+      "TILI": 1900, "KUVA": "kateinen"
+    },
+    {
+      "fi": "Pankkitili 1", "sv": "Bankkonto 1", "en": "Bank Account 1",
+      "TILI": 1910, "KUVA": "pankki"
+    },
+    {
+      "fi": "Pankkitili 2", "sv": "Bankkonto 2", "en": "Bank Account 2",
+      "TILI": 1920, "KUVA": "pankki"
+    }
+  ],
+  "maksutavat-": [
+    {
+      "fi": "Käteinen", "sv": "Kontant", "en": "Cash",
+      "TILI": 1900, "KUVA": "kateinen"
+    },
+    {
+      "fi": "Pankkitili 1", "sv": "Bankkonto 1", "en": "Bank Account 1",
+      "TILI": 1910, "KUVA": "pankki"
+    },
+    {
+      "fi": "Pankkitili 2", "sv": "Bankkonto 2", "en": "Bank Account 2",
+      "TILI": 1920, "KUVA": "pankki"
+    }
+  ],
+  "OletusMenotili": "5990",
+  "arkistoraportit": "tase/yleinen,tulos/yleinen",
+  "AlvKausi": "0"
+}
