@@ -1,0 +1,55 @@
+##
+## docker-compose.e2e.yml — Run Playwright E2E tests against a full stack.
+##
+## Usage:
+##   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --abort-on-container-exit
+##
+## After the run, test reports are written to ./apps/e2e/playwright-report/
+## and JUnit XML to ./apps/e2e/results/results.xml.
+##
+
+services:
+
+  # ── React frontend built with VITE_COVERAGE=true for Istanbul instrumentation
+  web-coverage:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_COVERAGE: "true"
+    restart: "no"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/index.html | grep -q 'Kitsas' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  # ── Playwright test runner ───────────────────────────────────────────────────
+  e2e:
+    build:
+      context: .
+      dockerfile: docker/e2e/Dockerfile
+    depends_on:
+      web-coverage:
+        condition: service_healthy
+    environment:
+      CI: "true"
+      BASE_URL: "http://web-coverage:80"
+      API_URL: "http://api:3001"
+      TEST_EMAIL: ${TEST_EMAIL:-test@example.com}
+      TEST_PASSWORD: ${TEST_PASSWORD:-password123}
+      TEST_BOOK_ID: ${TEST_BOOK_ID:-11111111-1111-1111-1111-111111111111}
+      VITE_COVERAGE: "true"
+    volumes:
+      # Mount output directories so reports are accessible on the host
+      - ./apps/e2e/playwright-report:/app/apps/e2e/playwright-report
+      - ./apps/e2e/results:/app/apps/e2e/results
+      - ./apps/e2e/.nyc_output:/app/apps/e2e/.nyc_output
+    restart: "no"
+    # Exit code of this container is the compose exit code

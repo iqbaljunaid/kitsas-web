@@ -1,0 +1,23 @@
+{
+  "name": "@kitsas/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:coverage": "VITE_COVERAGE=true playwright test",
+    "report": "playwright show-report playwright-report",
+    "coverage:report": "nyc report --reporter=html --reporter=text --reporter=lcov",
+    "coverage:open": "open coverage/index.html"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.10.7",
+    "nyc": "^17.1.0",
+    "typescript": "^5.7.3"
+  }
+}

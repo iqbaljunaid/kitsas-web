@@ -1,0 +1,17 @@
+{
+  "include": ["apps/web/src/**/*.{ts,tsx}"],
+  "exclude": [
+    "**/*.d.ts",
+    "**/*.spec.*",
+    "**/*.test.*",
+    "**/node_modules/**"
+  ],
+  "reporter": ["html", "text", "lcov", "json-summary"],
+  "report-dir": "coverage",
+  "temp-dir": "apps/e2e/.nyc_output",
+  "all": true,
+  "branches": 60,
+  "lines": 60,
+  "functions": 60,
+  "statements": 60
+}
