@@ -7,11 +7,11 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { vienti, tosite } from "../db/schema.js";
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
-import { TositeTila } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { TositeTila, Oikeus } from "@kitsas/domain";
 
 export const eraRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.MAKSETTAVAT) };
 
   // Avoimet erät — viennit joilla on eraid mutta joihin ei ole täyttä suoritusta
   server.get("/era", auth, async (request) => {

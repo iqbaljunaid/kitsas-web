@@ -77,7 +77,7 @@ services:
     ports:
       - "3001:3001"          # expose for direct API access / debugging
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/api/v1/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -95,7 +95,7 @@ services:
     ports:
       - "80:80"              # http://localhost
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost/index.html | grep -q 'Kitsas' || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/index.html | grep -q 'Kitsas' || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3

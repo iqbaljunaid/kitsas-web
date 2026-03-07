@@ -10,8 +10,8 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { alvIlmoitus, vienti, tosite } from "../db/schema.js";
 import { and, eq, gte, lte, sql } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
-import { TositeTila, AlvKoodi } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { TositeTila, AlvKoodi, Oikeus } from "@kitsas/domain";
 
 /**
  * Suomalaisen ALV-ilmoituksen kentät (OmaVero-kenttänumerot).
@@ -48,7 +48,7 @@ function arvioimyyntiVero(peruste: number, prosentti: number): number {
 }
 
 export const alvRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.ALV_ILMOITUS) };
 
   // GET /alv — lista kaikista ilmoituksista
   server.get("/alv", auth, async () => {

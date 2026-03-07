@@ -91,6 +91,34 @@ export const api = {
     return vastaus.json() as Promise<T>;
   },
 
+  /** Auth-aware file download — fetches with JWT then triggers browser save dialog */
+  downloadFile: async (url: string, filename: string): Promise<void> => {
+    const { token, bookToken } = useAuthStore.getState();
+    const kaytettyToken = bookToken ?? token;
+    const vastaus = await fetch(url, {
+      headers: {
+        ...(kaytettyToken && { Authorization: `Bearer ${kaytettyToken}` }),
+      },
+      credentials: "include",
+    });
+    if (!vastaus.ok) {
+      const data = await vastaus.json().catch(() => ({}));
+      throw new ApiVirhe(
+        vastaus.status,
+        (data as { virhe?: string }).virhe ?? vastaus.statusText
+      );
+    }
+    const blob = await vastaus.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(objectUrl);
+  },
+
   /** Palauta kirjanpito-prefiksi nykyiselle kirjanpidolle */
   kirjanpitoPolku: (alipolku: string): string => {
     const { bookId } = useAuthStore.getState();

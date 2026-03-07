@@ -8,16 +8,18 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { vakioviite } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const vakioviiteRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS);
+  const kirjoitus = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_MUOKKAUS);
 
-  server.get("/vakioviite", auth, async () => {
+  server.get("/vakioviite", { preHandler: luku }, async () => {
     return db.select().from(vakioviite).orderBy(vakioviite.viite);
   });
 
-  server.post("/vakioviite", auth, async (request, reply) => {
+  server.post("/vakioviite", { preHandler: kirjoitus }, async (request, reply) => {
     const body = request.body as {
       viite: number;
       tili?: number;
@@ -32,7 +34,7 @@ export const vakioviiteRoutes: FastifyPluginAsync = async (server) => {
 
   server.delete<{ Params: { viite: string } }>(
     "/vakioviite/:viite",
-    auth,
+    { preHandler: kirjoitus },
     async (request, reply) => {
       await db
         .delete(vakioviite)

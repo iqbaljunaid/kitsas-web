@@ -4,16 +4,18 @@
 import { type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuthStore } from "../../stores/authStore.js";
+import { useTulkki } from "../../i18n/useTulkki.js";
 
 const NAVIGAATIO = [
-  { polku: "/kirjaus", nimi: "Journal entry", ikoni: "✏️" },
-  { polku: "/selaus", nimi: "Browse", ikoni: "🔍" },
-  { polku: "/laskutus", nimi: "Invoicing", ikoni: "📄" },
-  { polku: "/alv", nimi: "VAT", ikoni: "🧾" },
-  { polku: "/raportti", nimi: "Reports", ikoni: "📊" },
-  { polku: "/arkisto", nimi: "Archive", ikoni: "📁" },
-  { polku: "/kierto", nimi: "Workflow", ikoni: "🔄" },
-  { polku: "/maaritys", nimi: "Settings", ikoni: "⚙️" },
+  { polku: "/kirjaus",   nimiAvain: "Kirjaus",   ikoni: "✏️" },
+  { polku: "/selaus",    nimiAvain: "Selaus",    ikoni: "🔍" },
+  { polku: "/laskutus",  nimiAvain: "Laskutus",  ikoni: "📄" },
+  { polku: "/kumppanit", nimiAvain: "Kumppanit", ikoni: "🤝" },
+  { polku: "/alv",       nimiAvain: "Alv",       ikoni: "🧾" },
+  { polku: "/raportti",  nimiAvain: "Raportit",  ikoni: "📊" },
+  { polku: "/arkisto",   nimiAvain: "Arkisto",   ikoni: "📁" },
+  { polku: "/kierto",    nimiAvain: "Kierto",    ikoni: "🔄" },
+  { polku: "/maaritys",  nimiAvain: "Asetukset", ikoni: "⚙️" },
 ];
 
 interface AppShellProps {
@@ -21,9 +23,10 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
-  const { bookId, kirjauduUlos } = useAuthStore();
+  const { bookId, kirjauduUlos, isAdmin } = useAuthStore();
   const location = useLocation();
   const nykyinenPolku = location.pathname;
+  const { t } = useTulkki();
 
   // Ilman kirjanpitoa — näytä vain sisältö
   if (!bookId || nykyinenPolku === "/kirjaudu" || nykyinenPolku === "/") {
@@ -52,18 +55,33 @@ export function AppShell({ children }: AppShellProps) {
                 }`}
               >
                 <span>{kohde.ikoni}</span>
-                <span>{kohde.nimi}</span>
+                <span>{t(kohde.nimiAvain)}</span>
               </NavLink>
             );
           })}
         </div>
 
-        <div className="border-t px-4 py-3">
+        <div className="border-t px-4 py-3 space-y-2">
+          {isAdmin && (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-0 py-1.5 text-sm transition-colors ${
+                  isActive
+                    ? "text-kitsas-700 font-medium"
+                    : "text-gray-600 hover:text-gray-900"
+                }`
+              }
+            >
+              <span>🛡️</span>
+              <span>{t("Admin")}</span>
+            </NavLink>
+          )}
           <button
             onClick={kirjauduUlos}
             className="text-sm text-gray-500 hover:text-gray-700"
           >
-            Log out
+            {t("Kirjaudu ulos")}
           </button>
         </div>
       </nav>

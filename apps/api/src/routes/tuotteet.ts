@@ -2,16 +2,18 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { tuote } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const tuotteetRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.LASKU_SELAUS) };
+  const kirjoitus = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TUOTTEET) };
 
-  server.get("/tuotteet", auth, async () => {
+  server.get("/tuotteet", luku, async () => {
     return db.select().from(tuote).orderBy(tuote.nimike);
   });
 
-  server.post("/tuotteet", auth, async (request, reply) => {
+  server.post("/tuotteet", kirjoitus, async (request, reply) => {
     const body = request.body as { nimike: string; json?: string };
     const [uusi] = await db.insert(tuote).values(body).returning();
     return reply.status(201).send(uusi);
@@ -19,7 +21,7 @@ export const tuotteetRoutes: FastifyPluginAsync = async (server) => {
 
   server.put<{ Params: { id: string } }>(
     "/tuotteet/:id",
-    auth,
+    kirjoitus,
     async (request) => {
       const id = parseInt(request.params.id, 10);
       const body = request.body as { nimike?: string; json?: string };
@@ -30,7 +32,7 @@ export const tuotteetRoutes: FastifyPluginAsync = async (server) => {
 
   server.delete<{ Params: { id: string } }>(
     "/tuotteet/:id",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       await db
         .delete(tuote)

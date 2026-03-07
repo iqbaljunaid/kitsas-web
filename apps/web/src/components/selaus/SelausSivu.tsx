@@ -103,6 +103,16 @@ export function SelausSivu() {
         ),
       },
       {
+        accessorKey: "kumppaniNimi",
+        header: "Partner",
+        cell: (ctx) => (
+          <span className="text-xs text-gray-500">
+            {(ctx.getValue() as string | undefined) ?? "—"}
+          </span>
+        ),
+        size: 140,
+      },
+      {
         accessorKey: "tila",
         header: "Status",
         cell: (ctx) => {

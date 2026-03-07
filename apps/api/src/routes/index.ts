@@ -25,6 +25,7 @@ import { infoRoutes } from "./info.js";
 import { raporttiRoutes } from "./raportit.js";
 import { arkistoRoutes } from "./arkisto.js";
 import { tilinpaatosRoutes } from "./tilinpaatos.js";
+import { adminRoutes } from "./admin.js";
 
 const API_PREFIX = "/api/v1";
 const BOOK_PREFIX = `${API_PREFIX}/books/:bookId`;
@@ -38,6 +39,9 @@ export async function setupRoutes(server: FastifyInstance): Promise<void> {
 
   // Kirjanpito-listat
   await server.register(infoRoutes, { prefix: `${API_PREFIX}/books` });
+
+  // Admin — käyttäjähallinta (vaatii isAdmin-lippu tokenissa)
+  await server.register(adminRoutes, { prefix: `${API_PREFIX}/admin` });
 
   // Kaikki kirjanpito-scoped reitit käyttävät :bookId-parametria
   // multiTenant-plugin asettaa search_path automaattisesti

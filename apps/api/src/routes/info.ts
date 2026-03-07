@@ -16,6 +16,13 @@ export const infoRoutes: FastifyPluginAsync = async (server) => {
   // GET /api/v1/books — kirjautuneelle käyttäjälle myönnetyt kirjanpidot
   server.get("/", auth, async (request) => {
     const { user } = request;
+    // Admin näkee kaikki kirjanpidot ilman roolirajoitusta
+    if (user.isAdmin) {
+      const kirjanpidot = (await db.execute(
+        sql`SELECT id, nimi, tyyppi FROM public.kirjanpito ORDER BY nimi`
+      )) as Array<{ id: string; nimi: string; tyyppi: string }>;
+      return kirjanpidot;
+    }
     // Hae käyttäjän kirjanpidot public.kirjanpito-taulusta
     const kirjanpidot = (await db.execute(
       sql`SELECT k.id, k.nimi, k.tyyppi, kr.oikeudet
@@ -42,6 +49,20 @@ export const infoRoutes: FastifyPluginAsync = async (server) => {
       )) as Array<{ oikeudet: string }>;
 
       if (!rooli.length) {
+        if (user.isAdmin) {
+          // Admin pääsee kaikkiin kirjanpitoihin täysillä kirjanpitäjän oikeuksilla
+          const bookToken = server.jwt.sign(
+            {
+              sub: user.sub,
+              email: user.email,
+              bookId,
+              oikeudet: Oikeus.KIRJANPITAJA.toString(),
+              isAdmin: true,
+            },
+            { expiresIn: "15m" }
+          );
+          return { token: bookToken };
+        }
         return reply.status(403).send({ virhe: "Ei oikeutta kirjanpitoon" });
       }
 
@@ -53,6 +74,7 @@ export const infoRoutes: FastifyPluginAsync = async (server) => {
           email: user.email,
           bookId,
           oikeudet,
+          isAdmin: user.isAdmin ?? false,
         },
         { expiresIn: "15m" }
       );

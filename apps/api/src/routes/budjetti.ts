@@ -7,10 +7,11 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { budjetti } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const budjettiRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.BUDJETTI) };
 
   server.get<{ Params: { tilikausi: string } }>(
     "/budjetti/:tilikausi",

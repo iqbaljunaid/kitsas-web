@@ -2,16 +2,18 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { kohdennus } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const kohdennusRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS) };
+  const kirjoitus = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.PERUSASETUKSET) };
 
-  server.get("/kohdennus", auth, async () => {
+  server.get("/kohdennus", luku, async () => {
     return db.select().from(kohdennus).orderBy(kohdennus.id);
   });
 
-  server.post("/kohdennus", auth, async (request, reply) => {
+  server.post("/kohdennus", kirjoitus, async (request, reply) => {
     const body = request.body as {
       tyyppi: number;
       kuuluu?: number;
@@ -23,7 +25,7 @@ export const kohdennusRoutes: FastifyPluginAsync = async (server) => {
 
   server.put<{ Params: { id: string } }>(
     "/kohdennus/:id",
-    auth,
+    kirjoitus,
     async (request) => {
       const id = parseInt(request.params.id, 10);
       const body = request.body as { json?: string };
@@ -34,7 +36,7 @@ export const kohdennusRoutes: FastifyPluginAsync = async (server) => {
 
   server.delete<{ Params: { id: string } }>(
     "/kohdennus/:id",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       await db
         .delete(kohdennus)

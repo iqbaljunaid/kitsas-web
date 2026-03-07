@@ -8,6 +8,16 @@ Supports companies (yritys), associations (yhdistys), and housing companies (aso
 
 ## Requirements
 
+### Docker deployment (recommended)
+
+| Tool | Minimum version |
+|---|---|
+| Docker | 23+ (with Compose plugin) |
+| `openssl` | any |
+| `curl` | any |
+
+### Local development
+
 | Tool | Minimum version |
 |---|---|
 | Node.js | 22.x |
@@ -17,7 +27,47 @@ Supports companies (yritys), associations (yhdistys), and housing companies (aso
 
 ---
 
-## Quick start
+## Quick start — Docker (one command)
+
+```bash
+git clone <repo-url> kitsas-web
+cd kitsas-web
+./deploy.sh --seed
+```
+
+`deploy.sh` handles everything automatically: secret generation, image builds, service start, global schema provisioning, and admin user creation. It is fully **idempotent** — safe to re-run.
+
+### deploy.sh flags
+
+| Flag | Effect |
+|---|---|
+| _(none)_ | Deploy / update idempotently |
+| `--clean` | Rebuild all images from scratch (`--no-cache`) |
+| `--dev` | Hot-reload mode: `tsx watch` API + Vite HMR frontend |
+| `--seed` | Create test book `11111111-1111-1111-1111-111111111111` (Testiyritys Oy) |
+| `--help` | Show usage |
+
+### Admin credentials
+
+The script generates a random password on first run and prints it in the summary. Override with environment variables before running:
+
+```bash
+ADMIN_EMAIL=myname@example.com ADMIN_PASSWORD=secret ./deploy.sh
+```
+
+### Useful commands after deploy
+
+```bash
+docker compose logs -f          # stream all logs
+docker compose logs -f api      # API logs only
+docker compose restart api      # restart after a config change
+docker compose down             # stop all services (keeps volumes)
+docker compose down -v          # stop and wipe all data
+```
+
+---
+
+## Quick start — local development
 
 ### 1. Clone and install
 
@@ -27,40 +77,14 @@ cd kitsas-web
 pnpm install
 ```
 
-### 2. Start PostgreSQL
+### 2. Start PostgreSQL and MinIO
 
 ```bash
-# Example with Docker
-docker run -d \
-  --name kitsas-pg \
-  -e POSTGRES_USER=kitsas \
-  -e POSTGRES_PASSWORD=kitsas \
-  -e POSTGRES_DB=kitsas \
-  -p 5432:5432 \
-  postgres:16
+# Both services with Docker Compose (recommended)
+docker compose up -d postgres minio minio-setup
 ```
 
-### 3. Start MinIO (file storage)
-
-```bash
-docker run -d \
-  --name kitsas-minio \
-  -e MINIO_ROOT_USER=minioadmin \
-  -e MINIO_ROOT_PASSWORD=minioadmin \
-  -p 9000:9000 \
-  -p 9001:9001 \
-  minio/minio server /data --console-address ":9001"
-```
-
-Create the bucket after MinIO starts:
-
-```bash
-# Using the MinIO CLI (mc) or the web console at http://localhost:9001
-mc alias set local http://localhost:9000 minioadmin minioadmin
-mc mb local/kitsas-liitteet
-```
-
-### 4. Configure environment
+### 3. Configure environment
 
 Create `apps/api/.env`:
 
@@ -78,43 +102,40 @@ NODE_ENV=development
 PORT=3001
 ```
 
-### 5. Provision global schema tables
+### 4. Provision global schema tables
 
-After the first install, create the global tables that Drizzle migrations do not generate automatically:
+After the first install, create the global tables that Drizzle migrations do not manage automatically:
 
 ```sql
 -- Connect to the kitsas database and run:
 CREATE TABLE IF NOT EXISTS public.kayttaja (
-  id SERIAL PRIMARY KEY,
-  email TEXT NOT NULL UNIQUE,
-  salasana TEXT NOT NULL,
-  nimi TEXT
+  id            SERIAL PRIMARY KEY,
+  email         TEXT NOT NULL UNIQUE,
+  salasana_hash TEXT NOT NULL,
+  nimi          TEXT
 );
 
 CREATE TABLE IF NOT EXISTS public.kirjanpito (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  nimi TEXT NOT NULL,
+  id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  nimi   TEXT NOT NULL,
   tyyppi TEXT NOT NULL DEFAULT 'yritys'
 );
 
 CREATE TABLE IF NOT EXISTS public.kirjanpito_rooli (
-  kirjanpito UUID NOT NULL REFERENCES public.kirjanpito(id),
-  kayttaja INTEGER NOT NULL REFERENCES public.kayttaja(id),
-  oikeudet TEXT NOT NULL DEFAULT '0',
+  kirjanpito UUID    NOT NULL REFERENCES public.kirjanpito(id),
+  kayttaja   INTEGER NOT NULL REFERENCES public.kayttaja(id),
+  oikeudet   TEXT    NOT NULL DEFAULT '0',
   PRIMARY KEY (kirjanpito, kayttaja)
 );
 ```
 
-### 6. Run database migrations
+### 5. Run database migrations
 
 ```bash
-pnpm --filter @kitsas/api db:generate
 pnpm --filter @kitsas/api db:migrate
 ```
 
-This creates the Drizzle migration files and applies them to the database.
-
-### 7. Start development servers
+### 6. Start development servers
 
 ```bash
 # Start everything (API + web frontend) in parallel
@@ -355,8 +376,12 @@ node apps/api/dist/index.js
 | **Phase 2** | Kirjaus editor (account names, VAT, allocation), SelausSivu (TanStack Table, 4 tabs, filters), LiitteetPaneeli (S3 attachments), KiertoSivu (approval workflow) | **Complete** |
 | **Phase 3** | Laskutus: sales invoices (CRUD, line items, FinVoice 3.0 XML, email send placeholder), Finnish reference number generation | **Complete** |
 | **Phase 4** | Reports (raportit.json DSL engine, P&L, balance sheet, CSV export), ALV declarations (VAT breakdown by OmaVero field, save + Verohallinto submit placeholder) | **Complete** |
-| Phase 5 | Arkistoija (ZIP archive), kierto WebSocket, PDF import, bank statement import | Planned |
-| Phase 6 | All settings pages, tilinpäätös, migration tool from .kitsas SQLite files | Planned |
+| **Phase 5** | Arkistoija (ZIP archive download), TITO/CSV bank statement parser, PDF invoice import heuristics | **Complete** |
+| **Phase 6** | MaaritySivu: company info, tilikartta, tilikaudet management, tilinpäätös wizard, .kitsas SQLite import | **Complete** |
+| **Phase 7** | Tilinpäätös closing wizard: laskelma (P&L + balance summary), suljeTilit (account 2251 closing entry), lock/unlock fiscal year | **Complete** |
+| **Phase 8** | PDF generation: Finnish invoice PDF (TILISIIRTO slip + Code128 barcode), accounting report PDF (pdfkit) | **Complete** |
+| **Phase 9** | `.kitsas` SQLite → PostgreSQL migration: better-sqlite3, S3 file upload, schema provisioning, OVERRIDING SYSTEM VALUE identity reset | **Complete** |
+| **Deployment** | One-shot `deploy.sh`: secret generation, image build, global schema, admin user, seed book | **Complete** |
 
 ---
 

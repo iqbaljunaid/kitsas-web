@@ -5,11 +5,11 @@
  * GET /raportit/:tyyppi   — suorita raportti (?alkupvm=&loppupvm=&kieli=en&fmt=json|csv)
  */
 import type { FastifyPluginAsync } from "fastify";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
 import { db } from "../db/client.js";
 import { vienti, tosite, tili } from "../db/schema.js";
 import { and, eq, gte, lte, sql } from "drizzle-orm";
-import { TositeTila } from "@kitsas/domain";
+import { TositeTila, Oikeus } from "@kitsas/domain";
 import {
   muodostaRaportti,
   raporttiLista,
@@ -24,7 +24,7 @@ async function haeKirjanpitoTyyppi(bookId: string): Promise<string> {
 }
 
 export const raporttiRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.RAPORTIT) };
 
   // GET /raportit — lista raporteista
   server.get("/raportit", auth, async (request) => {

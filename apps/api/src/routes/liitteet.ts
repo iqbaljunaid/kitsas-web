@@ -9,7 +9,8 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { liite } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 import {
   S3Client,
   PutObjectCommand,
@@ -32,12 +33,13 @@ const s3 = new S3Client({
 const BUCKET = process.env["S3_BUCKET"] ?? "kitsas-liitteet";
 
 export const liitteetRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS) };
+  const kirjoitus = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TOSITE_MUOKKAUS) };
 
   // GET /tositteet/:id/liitteet
   server.get<{ Params: { id: string } }>(
     "/tositteet/:id/liitteet",
-    auth,
+    luku,
     async (request) => {
       const tositeId = parseInt(request.params.id, 10);
       return db
@@ -56,7 +58,7 @@ export const liitteetRoutes: FastifyPluginAsync = async (server) => {
   // GET /liitteet/:id/url — presigned URL (15 min)
   server.get<{ Params: { id: string } }>(
     "/liitteet/:id/url",
-    auth,
+    luku,
     async (request, reply) => {
       const [l] = await db
         .select()
@@ -77,7 +79,7 @@ export const liitteetRoutes: FastifyPluginAsync = async (server) => {
   // POST /tositteet/:id/liitteet — multipart upload
   server.post<{ Params: { id: string } }>(
     "/tositteet/:id/liitteet",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       const tositeId = parseInt(request.params.id, 10);
       const data = await request.file();
@@ -118,7 +120,7 @@ export const liitteetRoutes: FastifyPluginAsync = async (server) => {
   // DELETE /liitteet/:id
   server.delete<{ Params: { id: string } }>(
     "/liitteet/:id",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       const [l] = await db
         .select()

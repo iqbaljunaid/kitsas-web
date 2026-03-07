@@ -31,9 +31,9 @@ export function KirjautumisLomake() {
 
   const kirjauduMutation = useMutation({
     mutationFn: (data: KirjautumisData) =>
-      api.post<{ token: string; email: string }>("/auth/token", data),
+      api.post<{ token: string; email: string; isAdmin?: boolean }>("/auth/token", data),
     onSuccess: (data) => {
-      kirjaudu(data.token, data.email);
+      kirjaudu(data.token, data.email, data.isAdmin ?? false);
       void navigate("/");
     },
     onError: (virhe) => {

@@ -10,10 +10,10 @@
  */
 import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
-import { tosite, vienti, liite } from "../db/schema.js";
+import { tosite, vienti, liite, kumppani } from "../db/schema.js";
 import { eq, and, gte, lte, sql } from "drizzle-orm";
-import { TositeTila } from "@kitsas/domain";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { TositeTila, Oikeus } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
 import { z } from "zod";
 
 const listaQuerySchema = z.object({
@@ -31,10 +31,12 @@ const listaQuerySchema = z.object({
 });
 
 export const tositeRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS);
+  const luonnos = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_LUONNOS);
+  const muokkaus = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_MUOKKAUS);
 
   // GET /tositteet
-  server.get("/tositteet", auth, async (request, reply) => {
+  server.get("/tositteet", { preHandler: luku }, async (request, reply) => {
     const q = listaQuerySchema.safeParse(request.query);
     if (!q.success) {
       return reply.status(400).send({ virhe: q.error.flatten() });
@@ -81,8 +83,10 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
         otsikko: tosite.otsikko,
         kumppani: tosite.kumppani,
         viite: tosite.viite,
+        kumppaniNimi: kumppani.nimi,
       })
       .from(tosite)
+      .leftJoin(kumppani, eq(tosite.kumppani, kumppani.id))
       .where(and(...ehdot))
       .orderBy(tosite.pvm);
 
@@ -92,7 +96,7 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
   // GET /tositteet/:id
   server.get<{ Params: { id: string } }>(
     "/tositteet/:id",
-    auth,
+    { preHandler: luku },
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -129,7 +133,7 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
   );
 
   // POST /tositteet
-  server.post("/tositteet", auth, async (request, reply) => {
+  server.post("/tositteet", { preHandler: luonnos }, async (request, reply) => {
     const body = request.body as Record<string, unknown>;
 
     const [uusi] = await db
@@ -176,7 +180,7 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
   // PUT /tositteet/:id — korvaa koko tosite
   server.put<{ Params: { id: string } }>(
     "/tositteet/:id",
-    auth,
+    { preHandler: muokkaus },
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -231,7 +235,7 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
   // PATCH /tositteet/:id — osittainen päivitys (esim. tila-muutos)
   server.patch<{ Params: { id: string } }>(
     "/tositteet/:id",
-    auth,
+    { preHandler: muokkaus },
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -262,7 +266,7 @@ export const tositeRoutes: FastifyPluginAsync = async (server) => {
   // DELETE /tositteet/:id — asettaa tilan POISTETTU (ei fyysistä poistoa)
   server.delete<{ Params: { id: string } }>(
     "/tositteet/:id",
-    auth,
+    { preHandler: muokkaus },
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });

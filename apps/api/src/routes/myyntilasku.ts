@@ -14,8 +14,8 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { tosite, rivi, kumppani, asetus } from "../db/schema.js";
 import { and, eq, gte, lte, max, sql } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
-import { TositeTila } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { TositeTila, Oikeus } from "@kitsas/domain";
 import { laskeViitenumero } from "../services/viitenumero.js";
 import { buildLaskuPdf, formatoiViite } from "../services/pdfLasku.js";
 
@@ -143,19 +143,21 @@ function laskeYhteensa(rivitData: LaskuRiviInput[]) {
 }
 
 export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const luku = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.LASKU_SELAUS) };
+  const kirjoitus = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.LASKU_LAATIMINEN) };
+  const laheta = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.LASKU_LAHETTAMINEN) };
 
   // GET /myyntilasku/viite/:pohja — laske viitenumero
   server.get<{ Params: { pohja: string } }>(
     "/myyntilasku/viite/:pohja",
-    auth,
+    luku,
     async (request) => {
       return { viite: laskeViitenumero(request.params.pohja) };
     }
   );
 
   // GET /myyntilasku
-  server.get("/myyntilasku", auth, async (request) => {
+  server.get("/myyntilasku", luku, async (request) => {
     const q = request.query as {
       tila?: string;
       alkupvm?: string;
@@ -194,8 +196,10 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
         otsikko: tosite.otsikko,
         kumppani: tosite.kumppani,
         viite: tosite.viite,
+        kumppaniNimi: kumppani.nimi,
       })
       .from(tosite)
+      .leftJoin(kumppani, eq(tosite.kumppani, kumppani.id))
       .where(and(...ehdot))
       .orderBy(tosite.laskupvm);
   });
@@ -203,14 +207,28 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // GET /myyntilasku/:id
   server.get<{ Params: { id: string } }>(
     "/myyntilasku/:id",
-    auth,
+    luku,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
 
       const [lasku] = await db
-        .select()
+        .select({
+          id: tosite.id,
+          pvm: tosite.pvm,
+          laskupvm: tosite.laskupvm,
+          erapvm: tosite.erapvm,
+          tyyppi: tosite.tyyppi,
+          tila: tosite.tila,
+          tunniste: tosite.tunniste,
+          sarja: tosite.sarja,
+          otsikko: tosite.otsikko,
+          viite: tosite.viite,
+          kumppani: tosite.kumppani,
+          kumppaniNimi: kumppani.nimi,
+        })
         .from(tosite)
+        .leftJoin(kumppani, eq(tosite.kumppani, kumppani.id))
         .where(and(eq(tosite.id, id), eq(tosite.tyyppi, MYYNTILASKU_TYYPPI)));
 
       if (!lasku) return reply.status(404).send({ virhe: "Laskua ei löydy" });
@@ -236,7 +254,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   );
 
   // POST /myyntilasku — create invoice
-  server.post("/myyntilasku", auth, async (request, reply) => {
+  server.post("/myyntilasku", kirjoitus, async (request, reply) => {
     const body = request.body as {
       pvm?: string;
       laskupvm?: string;
@@ -297,7 +315,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // PUT /myyntilasku/:id — update invoice + rivit
   server.put<{ Params: { id: string } }>(
     "/myyntilasku/:id",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -351,7 +369,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // PATCH /myyntilasku/:id — muuta tila
   server.patch<{ Params: { id: string } }>(
     "/myyntilasku/:id",
-    auth,
+    kirjoitus,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -371,7 +389,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // GET /myyntilasku/:id/finvoice — FinVoice 3.0 XML
   server.get<{ Params: { id: string } }>(
     "/myyntilasku/:id/finvoice",
-    auth,
+    luku,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -428,7 +446,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // GET /myyntilasku/:id/pdf — Finnish invoice PDF with TILISIIRTO + barcode
   server.get<{ Params: { id: string } }>(
     "/myyntilasku/:id/pdf",
-    auth,
+    luku,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });
@@ -500,6 +518,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
         myyjaIban: aset["iban"] ?? undefined,
         myyjaBic: aset["bic"] ?? undefined,
         maksuaika: aset["maksuaika"] ?? undefined,
+        viivkorko: aset["viivkorko"] ?? undefined,
         ostajaNimi,
         ostajaOsoite,
         ostajaPostinumero,
@@ -518,7 +537,7 @@ export const myyntilaskutRoutes: FastifyPluginAsync = async (server) => {
   // POST /myyntilasku/:id/laheta — send invoice (email placeholder)
   server.post<{ Params: { id: string } }>(
     "/myyntilasku/:id/laheta",
-    auth,
+    laheta,
     async (request, reply) => {
       const id = parseInt(request.params.id, 10);
       if (isNaN(id)) return reply.status(400).send({ virhe: "Virheellinen ID" });

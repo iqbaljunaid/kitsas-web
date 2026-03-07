@@ -9,11 +9,19 @@
  */
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Save, Plus, Lock, Unlock, ChevronDown, ChevronRight, X } from "lucide-react";
+import { useTulkki } from "../../i18n/useTulkki.js";
+import { useKieliStore } from "../../stores/kieliStore.js";
+import { Save, Plus, Lock, Unlock, ChevronRight, X, Pencil, Trash2 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { KitsasTuontiPaneeli } from "./KitsasTuontiPaneeli.js";
+import { ApiVirhe } from "../../api/client.js";
 import {
   useAsetukset,
   useTallennaAsetusMutation,
   useTilikartta,
+  useUusiTiliMutation,
+  usePaivitaTiliMutation,
+  usePoistaTiliMutation,
   useTilikausiLista,
   useLisaaTilikausiMutation,
   useTilinpaatokset,
@@ -21,10 +29,11 @@ import {
   useAvaaTilikausiMutation,
   useTilinpaatosLaskelma,
   useSuljeTilitMutation,
+  type TiliInfo,
   type TilinpaatosLaskelma,
 } from "../../api/maaritys.js";
 
-type Valilehti = "yritys" | "tilikartta" | "tilikaudet" | "tilinpaatos";
+type Valilehti = "yritys" | "tilikartta" | "tilikaudet" | "tilinpaatos" | "tuonti";
 
 /** Muotoile senttimäärä euroiksi suomalaisella lokaalilla */
 function formatoiSumma(sentit: number): string {
@@ -36,19 +45,38 @@ function formatoiSumma(sentit: number): string {
 
 export function MaaritySivu() {
   const [valilehti, setValilehti] = useState<Valilehti>("yritys");
+  const { t } = useTulkki();
+  const kieli = useKieliStore((s) => s.kieli);
+  const asetaKieli = useKieliStore((s) => s.asetaKieli);
 
   const tabs: { id: Valilehti; label: string }[] = [
-    { id: "yritys", label: "Company info" },
-    { id: "tilikartta", label: "Chart of accounts" },
-    { id: "tilikaudet", label: "Fiscal years" },
-    { id: "tilinpaatos", label: "Financial closing" },
+    { id: "yritys",      label: t("Yritystiedot") },
+    { id: "tilikartta",  label: t("Tilikartta") },
+    { id: "tilikaudet",  label: t("Tilikaudet") },
+    { id: "tilinpaatos", label: t("Tilinpäätös") },
+    { id: "tuonti",      label: t("Tuonti") },
   ];
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="bg-white border-b px-4 py-3">
-        <h2 className="text-lg font-semibold">Settings</h2>
+      <div className="bg-white border-b px-4 py-3 flex items-center">
+        <h2 className="text-lg font-semibold">{t("Asetukset")}</h2>
+        <div className="ml-auto flex items-center gap-1">
+          {(["en", "sv", "fi"] as const).map((lang) => (
+            <button
+              key={lang}
+              onClick={() => asetaKieli(lang)}
+              className={`px-2.5 py-1 text-xs rounded font-medium uppercase transition-colors ${
+                kieli === lang
+                  ? "bg-kitsas-600 text-white"
+                  : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+              }`}
+            >
+              {lang.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Välilehdet */}
@@ -77,6 +105,7 @@ export function MaaritySivu() {
           {valilehti === "tilikartta" && <TilikarttaTab />}
           {valilehti === "tilikaudet" && <TilikausiTab />}
           {valilehti === "tilinpaatos" && <TilinpaatosTab />}
+          {valilehti === "tuonti" && <KitsasTuontiPaneeli />}
         </div>
       </div>
     </div>
@@ -174,80 +203,301 @@ function YritystiedotTab() {
 // Tilikartta-välilehti
 // ---------------------------------------------------------------------------
 
+type TiliFormData = {
+  numero: string;
+  tyyppi: string;
+  nimiFi: string;
+  nimiSv: string;
+  nimiEn: string;
+  iban: string;
+};
+
+function parseNimi(json?: string | null): { fi?: string; sv?: string; en?: string } {
+  try {
+    const parsed = json ? (JSON.parse(json) as Record<string, unknown>) : {};
+    return (parsed.nimi as { fi?: string; sv?: string; en?: string }) ?? {};
+  } catch {
+    return {};
+  }
+}
+
 function TilikarttaTab() {
   const { data, isLoading } = useTilikartta();
-  const [auki, setAuki] = useState<Set<number>>(new Set());
+  const uusiMutation = useUusiTiliMutation();
+  const paivitaMutation = usePaivitaTiliMutation();
+  const poistaMutation = usePoistaTiliMutation();
 
-  const toggleAuki = (numero: number) => {
-    setAuki((prev) => {
-      const uusi = new Set(prev);
-      if (uusi.has(numero)) uusi.delete(numero);
-      else uusi.add(numero);
-      return uusi;
+  const [muokattava, setMuokattava] = useState<number | null>(null);
+  const [luoUusi, setLuoUusi] = useState(false);
+  const [haku, setHaku] = useState("");
+  const [poistamisVirhe, setPoistamisVirhe] = useState<string | null>(null);
+
+  const { register, handleSubmit, reset } = useForm<TiliFormData>({
+    defaultValues: { numero: "", tyyppi: "", nimiFi: "", nimiSv: "", nimiEn: "", iban: "" },
+  });
+
+  const tilit = data?.tilit ?? [];
+  const hakuLower = haku.toLowerCase();
+  const suodatetut = tilit.filter((t) => {
+    if (!haku) return true;
+    const nimi = parseNimi(t.json);
+    const nimiTeksti = [nimi.fi, nimi.en, nimi.sv].filter(Boolean).join(" ").toLowerCase();
+    return t.numero.toString().includes(haku) || nimiTeksti.includes(hakuLower);
+  });
+
+  const aloitaMuokkaus = (t: TiliInfo) => {
+    const nimi = parseNimi(t.json);
+    reset({
+      numero: t.numero.toString(),
+      tyyppi: t.tyyppi,
+      nimiFi: nimi.fi ?? "",
+      nimiSv: nimi.sv ?? "",
+      nimiEn: nimi.en ?? "",
+      iban: t.iban ?? "",
     });
+    setMuokattava(t.numero);
+    setLuoUusi(false);
+    setPoistamisVirhe(null);
+  };
+
+  const aloitaUusi = () => {
+    reset({ numero: "", tyyppi: "", nimiFi: "", nimiSv: "", nimiEn: "", iban: "" });
+    setLuoUusi(true);
+    setMuokattava(null);
+    setPoistamisVirhe(null);
+  };
+
+  const peruuta = () => {
+    setMuokattava(null);
+    setLuoUusi(false);
+    reset({ numero: "", tyyppi: "", nimiFi: "", nimiSv: "", nimiEn: "", iban: "" });
+  };
+
+  const onSubmit = handleSubmit(async (formData: TiliFormData) => {
+    const nimiObj = {
+      fi: formData.nimiFi || undefined,
+      sv: formData.nimiSv || undefined,
+      en: formData.nimiEn || undefined,
+    };
+    if (muokattava !== null) {
+      await paivitaMutation.mutateAsync({
+        numero: muokattava,
+        data: {
+          tyyppi: formData.tyyppi || undefined,
+          iban: formData.iban || undefined,
+          nimi: nimiObj,
+        },
+      });
+    } else {
+      await uusiMutation.mutateAsync({
+        numero: parseInt(formData.numero, 10),
+        tyyppi: formData.tyyppi,
+        nimi: nimiObj,
+        iban: formData.iban || undefined,
+      });
+    }
+    peruuta();
+  });
+
+  const handlePoista = async (numero: number) => {
+    setPoistamisVirhe(null);
+    try {
+      await poistaMutation.mutateAsync(numero);
+      if (muokattava === numero) peruuta();
+    } catch (e) {
+      if (e instanceof ApiVirhe && e.statusCode === 409) {
+        setPoistamisVirhe(
+          "Account is in use in accounting entries and cannot be deleted."
+        );
+      } else {
+        setPoistamisVirhe("Failed to delete account.");
+      }
+    }
   };
 
   if (isLoading) {
     return <p className="text-gray-400 text-sm">Loading...</p>;
   }
 
-  const tilit = data?.tilit ?? [];
+  const naytaLomake = luoUusi || muokattava !== null;
 
   return (
     <div className="bg-white border rounded-lg overflow-hidden">
-      <div className="px-4 py-2.5 bg-gray-50 border-b flex items-center justify-between">
-        <span className="text-sm font-medium text-gray-700">Chart of accounts</span>
-        <span className="text-xs text-gray-400">{tilit.length} accounts</span>
+      {/* Header */}
+      <div className="px-4 py-2.5 bg-gray-50 border-b flex items-center gap-3">
+        <span className="text-sm font-medium text-gray-700 mr-auto">
+          Chart of accounts
+        </span>
+        <input
+          type="text"
+          placeholder="Search..."
+          value={haku}
+          onChange={(e) => setHaku(e.target.value)}
+          className="text-sm border rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-kitsas-500 w-40"
+        />
+        <button
+          onClick={aloitaUusi}
+          className="flex items-center gap-1 text-xs text-kitsas-600 hover:text-kitsas-700 whitespace-nowrap"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          New account
+        </button>
       </div>
+
+      {/* Error banner */}
+      {poistamisVirhe && (
+        <div className="px-4 py-2 border-b bg-red-50 flex items-center justify-between gap-2">
+          <span className="text-sm text-red-700">{poistamisVirhe}</span>
+          <button
+            onClick={() => setPoistamisVirhe(null)}
+            className="text-red-400 hover:text-red-600 flex-shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Inline form */}
+      {naytaLomake && (
+        <form
+          onSubmit={(e) => void onSubmit(e)}
+          className="px-4 py-3 border-b bg-blue-50/50"
+        >
+          <div className="flex items-center gap-2 flex-wrap">
+            <input
+              {...register("numero")}
+              type="number"
+              placeholder="Number"
+              disabled={muokattava !== null}
+              className="text-sm border rounded px-2 py-1 w-20 focus:outline-none focus:ring-1 focus:ring-kitsas-500 disabled:bg-gray-100"
+            />
+            <input
+              {...register("tyyppi")}
+              type="text"
+              placeholder="Type"
+              className="text-sm border rounded px-2 py-1 w-16 focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+            />
+            <input
+              {...register("nimiFi")}
+              type="text"
+              placeholder="Name (fi)"
+              className="text-sm border rounded px-2 py-1 flex-1 min-w-[8rem] focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+            />
+            <input
+              {...register("nimiEn")}
+              type="text"
+              placeholder="Name (en)"
+              className="text-sm border rounded px-2 py-1 flex-1 min-w-[8rem] focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+            />
+            <input
+              {...register("nimiSv")}
+              type="text"
+              placeholder="Name (sv)"
+              className="text-sm border rounded px-2 py-1 flex-1 min-w-[8rem] focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+            />
+            <input
+              {...register("iban")}
+              type="text"
+              placeholder="IBAN"
+              className="text-sm border rounded px-2 py-1 w-40 focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+            />
+            <button
+              type="submit"
+              disabled={uusiMutation.isPending || paivitaMutation.isPending}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-kitsas-600 text-white rounded hover:bg-kitsas-700 disabled:opacity-50 transition-colors"
+            >
+              <Save className="w-3.5 h-3.5" />
+              Save
+            </button>
+            <button
+              type="button"
+              onClick={peruuta}
+              className="flex items-center gap-1 px-2 py-1.5 text-sm text-gray-500 hover:text-gray-700"
+            >
+              <X className="w-3.5 h-3.5" />
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Table */}
       <div className="overflow-auto max-h-[600px]">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b sticky top-0">
             <tr>
-              <th className="text-left px-4 py-2 font-medium text-gray-600 w-20">Number</th>
-              <th className="text-left px-4 py-2 font-medium text-gray-600">Name</th>
-              <th className="text-left px-4 py-2 font-medium text-gray-600 w-20">Type</th>
-              <th className="text-left px-4 py-2 font-medium text-gray-600 w-28">IBAN</th>
+              <th className="text-left px-4 py-2 font-medium text-gray-600 w-20">
+                Number
+              </th>
+              <th className="text-left px-4 py-2 font-medium text-gray-600">
+                Name
+              </th>
+              <th className="text-left px-4 py-2 font-medium text-gray-600 w-16">
+                Type
+              </th>
+              <th className="text-left px-4 py-2 font-medium text-gray-600 w-28">
+                IBAN
+              </th>
+              <th className="w-16" />
             </tr>
           </thead>
           <tbody>
-            {tilit.map((t) => {
-              let nimi = "";
-              try {
-                const parsed = t.json ? (JSON.parse(t.json) as Record<string, unknown>) : {};
-                const nimiObj = parsed.nimi as Record<string, string> | string | undefined;
-                if (typeof nimiObj === "string") nimi = nimiObj;
-                else if (nimiObj) nimi = nimiObj.fi ?? nimiObj.en ?? "";
-              } catch {
-                // virheellinen JSON
-              }
-              const onAuki = auki.has(t.numero);
+            {suodatetut.map((t) => {
+              const nimi = parseNimi(t.json);
+              const nimiTeksti = nimi.fi ?? nimi.en ?? "";
+              const onMuokattava = muokattava === t.numero;
               return (
                 <tr
                   key={t.numero}
-                  className="border-b hover:bg-gray-50 cursor-pointer"
-                  onClick={() => toggleAuki(t.numero)}
+                  className={`border-b ${
+                    onMuokattava ? "bg-blue-50" : "hover:bg-gray-50"
+                  }`}
                 >
-                  <td className="px-4 py-1.5 font-mono text-gray-600">{t.numero}</td>
+                  <td className="px-4 py-1.5 font-mono text-gray-600">
+                    {t.numero}
+                  </td>
                   <td className="px-4 py-1.5">
-                    <span className="flex items-center gap-1">
-                      {onAuki ? (
-                        <ChevronDown className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                      ) : (
-                        <ChevronRight className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                      )}
-                      {nimi || <span className="text-gray-400 italic">—</span>}
-                    </span>
-                    {onAuki && t.json && (
-                      <pre className="mt-1 text-xs text-gray-500 bg-gray-50 rounded px-2 py-1 ml-4">
-                        {t.json}
-                      </pre>
+                    {nimiTeksti || (
+                      <span className="text-gray-400 italic">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-1.5 text-gray-500 text-xs font-mono">{t.tyyppi}</td>
-                  <td className="px-4 py-1.5 text-gray-500 text-xs font-mono">{t.iban ?? ""}</td>
+                  <td className="px-4 py-1.5 text-gray-500 text-xs font-mono">
+                    {t.tyyppi}
+                  </td>
+                  <td className="px-4 py-1.5 text-gray-500 text-xs font-mono">
+                    {t.iban ?? ""}
+                  </td>
+                  <td className="px-4 py-1.5">
+                    <div className="flex items-center gap-1.5 justify-end">
+                      <button
+                        onClick={() => aloitaMuokkaus(t)}
+                        className="text-gray-400 hover:text-kitsas-600 transition-colors"
+                        title="Edit"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => void handlePoista(t.numero)}
+                        className="text-gray-400 hover:text-red-600 transition-colors"
+                        title="Delete"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               );
             })}
+            {suodatetut.length === 0 && (
+              <tr>
+                <td
+                  colSpan={5}
+                  className="px-4 py-4 text-center text-gray-400 text-sm"
+                >
+                  {haku ? "No accounts match your search." : "No accounts."}
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

@@ -52,12 +52,54 @@ export function useTilikartta() {
   });
 }
 
+export interface TiliMuokkausData {
+  tyyppi?: string | undefined;
+  iban?: string | undefined;
+  nimi?:
+    | {
+        fi?: string | undefined;
+        sv?: string | undefined;
+        en?: string | undefined;
+      }
+    | undefined;
+}
+
+export function useUusiTiliMutation() {
+  const bookId = useAuthStore((s) => s.bookId) ?? "";
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (
+      data: { numero: number; tyyppi: string } & TiliMuokkausData
+    ) => api.post<{ numero: number }>(api.kirjanpitoPolku("/tilit"), data),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["tilit", bookId] });
+    },
+  });
+}
+
 export function usePaivitaTiliMutation() {
   const bookId = useAuthStore((s) => s.bookId) ?? "";
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ numero, json }: { numero: number; json: string }) =>
-      api.put(api.kirjanpitoPolku(`/tilit/${numero}`), { json }),
+    mutationFn: ({
+      numero,
+      data,
+    }: {
+      numero: number;
+      data: TiliMuokkausData;
+    }) => api.put<{ numero: number }>(api.kirjanpitoPolku(`/tilit/${numero}`), data),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["tilit", bookId] });
+    },
+  });
+}
+
+export function usePoistaTiliMutation() {
+  const bookId = useAuthStore((s) => s.bookId) ?? "";
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (numero: number) =>
+      api.delete<void>(api.kirjanpitoPolku(`/tilit/${numero}`)),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["tilit", bookId] });
     },

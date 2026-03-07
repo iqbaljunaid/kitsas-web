@@ -13,10 +13,15 @@ interface AuthStore {
   bookId: string | null;
   /** Kirjanpito-scoped token (sisältää oikeudet) */
   bookToken: string | null;
+  /** true kun istuntoa palautetaan refresh-cookiella sivun latauksen jälkeen */
+  isRestoring: boolean;
+  /** Onko käyttäjä järjestelmäadministraattori */
+  isAdmin: boolean;
 
-  kirjaudu: (token: string, email: string) => void;
+  kirjaudu: (token: string, email: string, isAdmin: boolean) => void;
   kirjauduUlos: () => void;
   asetaKirjanpito: (bookId: string, bookToken: string) => void;
+  asetaRestoring: (v: boolean) => void;
 }
 
 export const useAuthStore = create<AuthStore>()(
@@ -26,11 +31,14 @@ export const useAuthStore = create<AuthStore>()(
       email: null,
       bookId: null,
       bookToken: null,
+      isRestoring: true,
+      isAdmin: false,
 
-      kirjaudu: (token, email) => set({ token, email }),
+      kirjaudu: (token, email, isAdmin) => set({ token, email, isAdmin }),
       kirjauduUlos: () =>
-        set({ token: null, email: null, bookId: null, bookToken: null }),
+        set({ token: null, email: null, bookId: null, bookToken: null, isAdmin: false }),
       asetaKirjanpito: (bookId, bookToken) => set({ bookId, bookToken }),
+      asetaRestoring: (v) => set({ isRestoring: v }),
     }),
     {
       name: "kitsas-auth",

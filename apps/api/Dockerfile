@@ -10,7 +10,7 @@ RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
 WORKDIR /build
 
 # Copy workspace manifests first for better layer caching
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages/domain/package.json ./packages/domain/
 COPY packages/tilikartat/package.json ./packages/tilikartat/
 COPY apps/api/package.json ./apps/api/

@@ -17,6 +17,7 @@ import {
 } from "../../api/laskutus.js";
 import { tositeTilaTeksti, TositeTila } from "@kitsas/domain";
 import { useAuthStore } from "../../stores/authStore.js";
+import { api } from "../../api/client.js";
 
 const VALILEHDET = [
   { avain: "active", otsikko: "Invoices", params: {} },
@@ -51,6 +52,7 @@ function LaskuRivi({
       </td>
       <td className="px-3 py-2 font-mono">{lasku.laskupvm ?? lasku.pvm}</td>
       <td className="px-3 py-2 font-mono text-gray-500">{lasku.erapvm ?? "—"}</td>
+      <td className="px-3 py-2 text-gray-600 text-xs">{lasku.kumppaniNimi ?? "—"}</td>
       <td className="px-3 py-2">{lasku.otsikko ?? "—"}</td>
       <td className="px-3 py-2 text-right font-mono">
         {lasku.yhteensa
@@ -80,22 +82,28 @@ function LaskuRivi({
               <Send className="w-4 h-4" />
             </button>
           )}
-          <a
-            href={laskuPdfUrl(bookId, lasku.id!)}
-            download
+          <button
+            type="button"
+            onClick={() => void api.downloadFile(
+              laskuPdfUrl(bookId, lasku.id!),
+              `lasku-${lasku.sarja ?? "MY"}${lasku.tunniste ?? lasku.id}.pdf`
+            )}
             className="p-1 text-gray-400 hover:text-red-600 transition-colors"
             title="Download PDF"
           >
             <FileText className="w-4 h-4" />
-          </a>
-          <a
-            href={finvoiceUrl(bookId, lasku.id!)}
-            download
+          </button>
+          <button
+            type="button"
+            onClick={() => void api.downloadFile(
+              finvoiceUrl(bookId, lasku.id!),
+              `lasku-${lasku.sarja ?? "MY"}${lasku.tunniste ?? lasku.id}.xml`
+            )}
             className="p-1 text-gray-400 hover:text-kitsas-600 transition-colors"
             title="Download FinVoice XML"
           >
             <Download className="w-4 h-4" />
-          </a>
+          </button>
         </div>
       </td>
     </tr>
@@ -166,6 +174,7 @@ export function LaskutusSivu() {
                 <th className="text-left px-3 py-2 font-medium text-gray-600 w-20">Number</th>
                 <th className="text-left px-3 py-2 font-medium text-gray-600 w-28">Invoice date</th>
                 <th className="text-left px-3 py-2 font-medium text-gray-600 w-28">Due date</th>
+                <th className="text-left px-3 py-2 font-medium text-gray-600 w-36">Customer</th>
                 <th className="text-left px-3 py-2 font-medium text-gray-600">Description</th>
                 <th className="text-right px-3 py-2 font-medium text-gray-600 w-28">Total</th>
                 <th className="text-left px-3 py-2 font-medium text-gray-600 w-28">Status</th>
@@ -175,7 +184,7 @@ export function LaskutusSivu() {
             <tbody>
               {!laskut || laskut.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center text-gray-400 py-8">
+                  <td colSpan={8} className="text-center text-gray-400 py-8">
                     No invoices
                   </td>
                 </tr>

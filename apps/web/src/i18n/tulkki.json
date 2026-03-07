@@ -715,7 +715,7 @@
     },
     "Alv": {
         "sv": "Moms",
-        "en": "Vat"
+        "en": "VAT"
     },
     "Hylätty": {
         "sv": "Avslagen",
@@ -1555,5 +1555,20 @@
     "Vientejä %1 kpl": {
         "sv": "%1 konteringar",
         "en": "%1 entries"
-    }
+    },
+    "Kirjaus":       { "sv": "Verifikation",         "en": "Journal entry" },
+    "Selaus":        { "sv": "Bläddra",              "en": "Browse" },
+    "Laskutus":      { "sv": "Fakturering",           "en": "Invoicing" },
+    "Kumppanit":     { "sv": "Partners",              "en": "Partners" },
+    "Arkisto":       { "sv": "Arkiv",                 "en": "Archive" },
+    "Kierto":        { "sv": "Arbetsflöde",           "en": "Workflow" },
+    "Asetukset":     { "sv": "Inställningar",         "en": "Settings" },
+    "Kieli":         { "sv": "Språk",                 "en": "Language" },
+    "Kirjaudu ulos": { "sv": "Logga ut",              "en": "Log out" },
+    "Yritystiedot":  { "sv": "Företagsuppgifter",     "en": "Company info" },
+    "Tilikartta":    { "sv": "Kontoplan",             "en": "Chart of accounts" },
+    "Tilikaudet":    { "sv": "Räkenskapsperioder",    "en": "Fiscal years" },
+    "Tilinpäätös":   { "sv": "Bokslut",              "en": "Financial closing" },
+    "Tuonti":        { "sv": "Import",                "en": "Import .kitsas" },
+    "Admin":         { "sv": "Admin",                 "en": "Admin" }
 }

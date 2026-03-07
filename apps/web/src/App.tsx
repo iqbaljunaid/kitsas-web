@@ -3,6 +3,7 @@
  *
  * Phase 5+6: /arkisto + /maaritys käytössä
  */
+import { useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -23,10 +24,19 @@ import { RaporttiSivu } from "./components/raportit/RaporttiSivu.js";
 import { AlvSivu } from "./components/alv/AlvSivu.js";
 import { ArkistoSivu } from "./components/arkisto/ArkistoSivu.js";
 import { MaaritySivu } from "./components/maaritys/MaaritySivu.js";
+import { KumppaniSivu } from "./components/kumppanit/KumppaniSivu.js";
+import { AdminSivu } from "./components/admin/AdminSivu.js";
 
 function SuojattuReitti() {
   const token = useAuthStore((s) => s.token);
   if (!token) return <Navigate to="/kirjaudu" replace />;
+  return <Outlet />;
+}
+
+function AdminReitti() {
+  const { token, isAdmin } = useAuthStore();
+  if (!token) return <Navigate to="/kirjaudu" replace />;
+  if (!isAdmin) return <Navigate to="/" replace />;
   return <Outlet />;
 }
 
@@ -42,6 +52,46 @@ function KirjanpitoReitti() {
 }
 
 export function App() {
+  const isRestoring = useAuthStore((s) => s.isRestoring);
+
+  useEffect(() => {
+    const { token, bookId, kirjaudu, kirjauduUlos, asetaKirjanpito, asetaRestoring } =
+      useAuthStore.getState();
+
+    if (token) {
+      asetaRestoring(false);
+      return;
+    }
+
+    fetch("/api/v1/auth/refresh", { method: "POST", credentials: "include" })
+      .then(async (res) => {
+        if (!res.ok) { kirjauduUlos(); return; }
+        const data = await res.json() as { token: string; isAdmin?: boolean };
+        const persistedEmail = useAuthStore.getState().email ?? "";
+        kirjaudu(data.token, persistedEmail, data.isAdmin ?? false);
+
+        if (bookId) {
+          const bookRes = await fetch(`/api/v1/books/${bookId}/access`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${data.token}`,
+            },
+            body: JSON.stringify({}),
+            credentials: "include",
+          });
+          if (bookRes.ok) {
+            const bookData = await bookRes.json() as { token: string };
+            asetaKirjanpito(bookId, bookData.token);
+          }
+        }
+      })
+      .catch(() => kirjauduUlos())
+      .finally(() => asetaRestoring(false));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (isRestoring) return null;
+
   return (
     <BrowserRouter>
       <Routes>
@@ -70,6 +120,12 @@ export function App() {
           <Route path="/raportti" element={<RaporttiSivu />} />
           <Route path="/arkisto" element={<ArkistoSivu />} />
           <Route path="/maaritys" element={<MaaritySivu />} />
+          <Route path="/kumppanit" element={<KumppaniSivu />} />
+        </Route>
+
+        {/* Admin — vaatii isAdmin-lipun, ei kirjanpitoa */}
+        <Route element={<AdminReitti />}>
+          <Route path="/admin" element={<AdminSivu />} />
         </Route>
 
         {/* Tuntematon reitti */}

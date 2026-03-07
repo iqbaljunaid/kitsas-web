@@ -25,6 +25,22 @@ export async function vaatiKirjautuminen(
   }
 }
 
+/** Vaadi järjestelmäadministraattorin oikeudet */
+export async function vaatiAdmin(
+  request: FastifyRequest,
+  reply: FastifyReply
+): Promise<void> {
+  try {
+    await request.jwtVerify();
+  } catch {
+    await reply.status(401).send({ virhe: "Kirjautuminen vaaditaan" });
+    return;
+  }
+  if (!request.user.isAdmin) {
+    await reply.status(403).send({ virhe: "Vaatii järjestelmäadministraattorin oikeudet" });
+  }
+}
+
 /** Vaadi kirjautuminen + oikeus kirjanpitoon (book-scoped JWT) */
 export async function vaatiKirjanpitoOikeus(oikeus: bigint) {
   return async function (

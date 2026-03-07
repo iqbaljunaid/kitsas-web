@@ -31,8 +31,8 @@ export const authRoutes: FastifyPluginAsync = async (server) => {
 
     // Placeholder: tarkista käyttäjä (korvaa oikealla kyselyllä)
     const kaytt = (await db.execute(
-      sql`SELECT id, email, salasana_hash FROM public.kayttaja WHERE email = ${email} LIMIT 1`
-    )) as Array<{ id: number; email: string; salasana_hash: string }>;
+      sql`SELECT id, email, salasana_hash, on_admin FROM public.kayttaja WHERE email = ${email} LIMIT 1`
+    )) as Array<{ id: number; email: string; salasana_hash: string; on_admin: boolean }>;
 
     if (!kaytt.length) {
       return reply.status(401).send({ virhe: "Virheelliset tunnukset" });
@@ -45,11 +45,11 @@ export const authRoutes: FastifyPluginAsync = async (server) => {
     }
 
     const accessToken = server.jwt.sign(
-      { sub: row.id, email: row.email },
+      { sub: row.id, email: row.email, isAdmin: row.on_admin },
       { expiresIn: "15m" }
     );
     const refreshToken = server.jwt.sign(
-      { sub: row.id, email: row.email, type: "refresh" },
+      { sub: row.id, email: row.email, type: "refresh", isAdmin: row.on_admin },
       { expiresIn: "7d" }
     );
 
@@ -61,7 +61,7 @@ export const authRoutes: FastifyPluginAsync = async (server) => {
       path: "/api/v1/auth/refresh",
     });
 
-    return { token: accessToken, email: row.email };
+    return { token: accessToken, email: row.email, isAdmin: row.on_admin };
   });
 
   // POST /api/v1/auth/refresh
@@ -76,14 +76,15 @@ export const authRoutes: FastifyPluginAsync = async (server) => {
         sub: number;
         email: string;
         type: string;
+        isAdmin?: boolean;
       }>(refreshToken);
       if (payload.type !== "refresh") throw new Error("Väärä tokentyyppi");
 
       const accessToken = server.jwt.sign(
-        { sub: payload.sub, email: payload.email },
+        { sub: payload.sub, email: payload.email, isAdmin: payload.isAdmin ?? false },
         { expiresIn: "15m" }
       );
-      return { token: accessToken };
+      return { token: accessToken, isAdmin: payload.isAdmin ?? false };
     } catch {
       return reply.status(401).send({ virhe: "Virheellinen refresh token" });
     }

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Download, RefreshCw, FileText } from "lucide-react";
 import { useRaporttiLista, useRaportti, type RaporttiRivi } from "../../api/raportit.js";
 import { useAuthStore } from "../../stores/authStore.js";
+import { api } from "../../api/client.js";
 
 function euroFormaatti(sentit: number, negatiivinen: boolean): string {
   // negatiivinen-lippu: kulurivi — näytä itseisarvo (kustannus näytetään positiivisena)
@@ -105,22 +106,28 @@ export function RaporttiSivu() {
             >
               <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
             </button>
-            <a
-              href={pdfUrl}
-              download
+            <button
+              type="button"
+              onClick={() => void api.downloadFile(
+                pdfUrl,
+                `raportti-${raporttiTyyppi.replace("/", "-")}.pdf`
+              )}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 transition-colors"
             >
               <FileText className="w-4 h-4" />
               PDF
-            </a>
-            <a
-              href={csvUrl}
-              download
+            </button>
+            <button
+              type="button"
+              onClick={() => void api.downloadFile(
+                csvUrl,
+                `raportti-${raporttiTyyppi.replace("/", "-")}.csv`
+              )}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-kitsas-600 transition-colors"
             >
               <Download className="w-4 h-4" />
               CSV
-            </a>
+            </button>
           </div>
         </div>
 

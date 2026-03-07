@@ -2,6 +2,7 @@
  * TositeOtsikko — tositteen otsikkokenttien lomake
  */
 import { useKirjausStore } from "../../stores/kirjausStore.js";
+import { KumppaniHaku } from "../shared/KumppaniHaku.js";
 
 export function TositeOtsikko() {
   const { tosite, paivitaKentta } = useKirjausStore();
@@ -43,6 +44,16 @@ export function TositeOtsikko() {
           placeholder="e.g. A"
           maxLength={10}
           className="w-full border rounded px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+        />
+      </div>
+
+      {/* Kumppani */}
+      <div className="col-span-2">
+        <label className="block text-xs text-gray-500 mb-1">Partner</label>
+        <KumppaniHaku
+          value={tosite.kumppani}
+          onChange={(kumpId) => paivitaKentta("kumppani", kumpId)}
+          placeholder="Search partner..."
         />
       </div>
     </div>

@@ -5,11 +5,60 @@
  * POST /tuonti/tiliote — pankkitiliote TITO tai CSV (multipart)
  */
 import type { FastifyPluginAsync } from "fastify";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 import { parseTito, parseCsvTiliote } from "../services/titoParser.js";
+import {
+  suoritaMigraatio,
+  MigraatioVirhe,
+} from "../services/kitsasMigraatio.js";
 
 export const tuontiRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TOSITE_MUOKKAUS) };
+  const asetusAuth = {
+    preHandler: await vaatiKirjanpitoOikeus(Oikeus.ASETUKSET),
+  };
+
+  // POST /tuonti/kitsas — .kitsas SQLite-tiedoston tuonti PostgreSQL-kirjanpitoon
+  server.post("/tuonti/kitsas", asetusAuth, async (request, reply) => {
+    // Laajenna timeout isoille tiedostoille (5 min)
+    reply.raw.setTimeout(300_000);
+
+    const data = await request.file();
+    if (!data) {
+      return reply.status(400).send({ virhe: "Tiedosto puuttuu" });
+    }
+
+    if (!data.filename.toLowerCase().endsWith(".kitsas")) {
+      data.file.resume(); // tyhjennä stream
+      return reply
+        .status(422)
+        .send({ virhe: "Tiedoston täytyy olla .kitsas-muodossa" });
+    }
+
+    const chunks: Buffer[] = [];
+    for await (const chunk of data.file) {
+      chunks.push(chunk as Buffer);
+    }
+    const buffer = Buffer.concat(chunks);
+
+    try {
+      const tilasto = await suoritaMigraatio(
+        buffer,
+        request.bookId as string,
+        request.log
+      );
+      return { ok: true, tilasto };
+    } catch (err) {
+      if (err instanceof MigraatioVirhe) {
+        return reply.status(err.statusKoodi).send({ virhe: err.message });
+      }
+      request.log.error(err, "Kitsas-migraatio epäonnistui");
+      return reply
+        .status(500)
+        .send({ virhe: "Migraatio epäonnistui odottamattomaan virheeseen" });
+    }
+  });
 
   // POST /tuonti/pdf — tuo PDF-lasku
   server.post("/tuonti/pdf", auth, async (request, reply) => {

@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { Download, Lock, Unlock, Archive } from "lucide-react";
 import { useTilikaudet, arkistoUrl } from "../../api/arkisto.js";
+import { api } from "../../api/client.js";
 import {
   useTilinpaatokset,
   useLukitseTilikausiMutation,
@@ -118,15 +119,18 @@ export function ArkistoSivu() {
                         <td className="px-4 py-2.5">
                           <div className="flex items-center justify-end gap-2">
                             {/* ZIP-lataus */}
-                            <a
-                              href={arkistoUrl(bookId, k.alkaa)}
-                              download={`arkisto_${k.alkaa}.zip`}
+                            <button
+                              type="button"
+                              onClick={() => void api.downloadFile(
+                                arkistoUrl(bookId, k.alkaa),
+                                `arkisto_${k.alkaa}.zip`
+                              )}
                               className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-kitsas-600 transition-colors"
                               title="Download ZIP archive"
                             >
                               <Download className="w-3.5 h-3.5" />
                               ZIP
-                            </a>
+                            </button>
 
                             {/* Lukitse / Avaa */}
                             {lukittu ? (

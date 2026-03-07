@@ -11,8 +11,8 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { tilikausi, tili, tosite, vienti } from "../db/schema.js";
 import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
-import { TositeTila } from "@kitsas/domain";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { TositeTila, Oikeus } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
 
 /** Hae tilikauden tiedot tai palauta null */
 async function haeTilikausi(alkaa: string) {
@@ -114,7 +114,7 @@ async function onkoSulkevaTositetta(loppupvm: string): Promise<boolean> {
 }
 
 export const tilinpaatosRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TILINPAATOS) };
 
   // GET /tilinpaatos — tilikaudet päätöstilanteen kanssa
   server.get("/tilinpaatos", auth, async () => {

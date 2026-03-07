@@ -5,13 +5,14 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { tosite } from "../db/schema.js";
 import { and, eq, gte, lte } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
-import { TositeTila } from "@kitsas/domain";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { TositeTila, Oikeus } from "@kitsas/domain";
 
 export const ostolaskutRoutes: FastifyPluginAsync = async (server) => {
+  const luku = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS);
   server.get(
     "/ostolasku",
-    { preHandler: vaatiKirjautuminen },
+    { preHandler: luku },
     async (request) => {
       const q = request.query as {
         alkupvm?: string;

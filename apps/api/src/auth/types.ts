@@ -10,6 +10,8 @@ export interface JwtPayload {
   oikeudet?: string;
   /** Tokenin tyyppi (esim. "refresh") */
   type?: string;
+  /** Onko käyttäjä järjestelmäadministraattori */
+  isAdmin?: boolean;
 }
 
 export interface KirjanpitoInfo {

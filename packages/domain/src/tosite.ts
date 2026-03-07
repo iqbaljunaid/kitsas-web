@@ -157,7 +157,8 @@ export interface TositeData {
   tila: TositeTila;
   tunniste?: number;
   otsikko?: string;
-  kumppani?: { id: number; nimi: string } | null;
+  kumppani?: number | undefined;
+  kumppaniNimi?: string | undefined;
   lisatiedot?: string;
   alv?: Record<string, unknown>;
   sarja?: string;

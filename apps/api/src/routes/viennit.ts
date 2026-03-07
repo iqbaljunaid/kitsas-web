@@ -6,12 +6,14 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { vienti } from "../db/schema.js";
 import { and, eq, gte, lte } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const viennitRoutes: FastifyPluginAsync = async (server) => {
+  const luku = await vaatiKirjanpitoOikeus(Oikeus.TOSITE_SELAUS);
   server.get(
     "/viennit",
-    { preHandler: vaatiKirjautuminen },
+    { preHandler: luku },
     async (request) => {
       const q = request.query as {
         alkupvm?: string;

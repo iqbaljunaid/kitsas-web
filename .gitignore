@@ -216,3 +216,7 @@ build/
 coverage/
 *.tsbuildinfo
 
+# CLUADE CODE File
+CLAUDE.md
+HANDOF.md
+

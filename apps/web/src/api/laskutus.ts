@@ -24,6 +24,7 @@ export interface LaskuData {
   tunniste?: number;
   viite?: string;
   kumppani?: number;
+  kumppaniNimi?: string | undefined;
   tila?: number;
   rivit: LaskuRivi[];
   yhteensa?: { netto: number; alv: number; brutto: number };

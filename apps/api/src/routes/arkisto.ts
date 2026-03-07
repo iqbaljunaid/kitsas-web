@@ -9,11 +9,12 @@ import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { tilikausi, tosite, vienti, liite } from "../db/schema.js";
 import { and, gte, lte, eq } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 import archiver from "archiver";
 
 export const arkistoRoutes: FastifyPluginAsync = async (server) => {
-  const auth = { preHandler: vaatiKirjautuminen };
+  const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.KPHALLINTA) };
 
   // GET /arkisto — lista tilikausista
   server.get("/arkisto", auth, async () => {

@@ -4,7 +4,7 @@
  * Kentät: asiakas, laskupvm, erapvm, viite, otsikko, laskurivit
  * Toiminnot: tallenna luonnos, merkitse valmiiksi, tallenna ja lähetä
  */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
 import { Plus, Trash2, ChevronLeft, Download, FileText } from "lucide-react";
@@ -21,13 +21,7 @@ import {
 import { TositeTila } from "@kitsas/domain";
 import { useAuthStore } from "../../stores/authStore.js";
 import { api } from "../../api/client.js";
-
-// Kumppani-haku
-interface KumppaniTulos {
-  id: number;
-  nimi: string;
-  alvtunnus?: string;
-}
+import { KumppaniHaku } from "../shared/KumppaniHaku.js";
 
 const ALV_VAIHTOEHDOT = [0, 10, 14, 24, 25.5];
 
@@ -37,7 +31,6 @@ type FormData = {
   otsikko: string;
   viite: string;
   kumppaniId: string;
-  kumppaniNimi: string;
   rivit: { selite: string; myyntikpl: string; ahinta: string; alvprosentti: string }[];
 };
 
@@ -76,10 +69,6 @@ export function LaskuLomake() {
   const paivitaMutation = usePaivitaLaskuMutation();
   const lahetaMutation = useLahetaLaskuMutation();
 
-  const [kumppaniHaku, setKumppaniHaku] = useState("");
-  const [kumppaniTulokset, setKumppaniTulokset] = useState<KumppaniTulos[]>([]);
-  const [showKumppani, setShowKumppani] = useState(false);
-
   const { register, control, handleSubmit, watch, setValue, reset } =
     useForm<FormData>({
       defaultValues: {
@@ -88,7 +77,6 @@ export function LaskuLomake() {
         otsikko: "",
         viite: "",
         kumppaniId: "",
-        kumppaniNimi: "",
         rivit: [{ selite: "", myyntikpl: "1", ahinta: "0", alvprosentti: "24" }],
       },
     });
@@ -104,7 +92,6 @@ export function LaskuLomake() {
         otsikko: olemassa.otsikko ?? "",
         viite: olemassa.viite ?? "",
         kumppaniId: olemassa.kumppani ? String(olemassa.kumppani) : "",
-        kumppaniNimi: "",
         rivit:
           olemassa.rivit?.length
             ? olemassa.rivit.map((r: LaskuRivi) => ({
@@ -117,26 +104,6 @@ export function LaskuLomake() {
       });
     }
   }, [olemassa, reset]);
-
-  // Customer search
-  useEffect(() => {
-    if (kumppaniHaku.length < 2) {
-      setKumppaniTulokset([]);
-      return;
-    }
-    const timer = setTimeout(async () => {
-      try {
-        const data = await api.get<KumppaniTulos[]>(
-          api.kirjanpitoPolku(`/kumppanit?haku=${encodeURIComponent(kumppaniHaku)}`)
-        );
-        setKumppaniTulokset(data);
-        setShowKumppani(true);
-      } catch {
-        setKumppaniTulokset([]);
-      }
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [kumppaniHaku]);
 
   const rivitWatched = watch("rivit");
   const yhteensa = laskeYhteensa(rivitWatched);
@@ -181,7 +148,6 @@ export function LaskuLomake() {
 
   const handleLaheta = handleSubmit(async (data) => {
     if (!id) {
-      // Save first
       const lasku = muodostaDatan(data, TositeTila.VALMISLASKU);
       const tulos = await uusiMutation.mutateAsync(lasku);
       const email = window.prompt("Recipient email address:");
@@ -213,6 +179,8 @@ export function LaskuLomake() {
     );
   }
 
+  const kumppaniIdStr = watch("kumppaniId");
+
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
@@ -230,22 +198,28 @@ export function LaskuLomake() {
         </h2>
         {id && (
           <div className="flex items-center gap-3">
-            <a
-              href={laskuPdfUrl(bookId, id)}
-              download
+            <button
+              type="button"
+              onClick={() => void api.downloadFile(
+                laskuPdfUrl(bookId, id),
+                `lasku-${olemassa?.sarja ?? "MY"}${olemassa?.tunniste ?? id}.pdf`
+              )}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 transition-colors"
             >
               <FileText className="w-4 h-4" />
               PDF
-            </a>
-            <a
-              href={finvoiceUrl(bookId, id)}
-              download
+            </button>
+            <button
+              type="button"
+              onClick={() => void api.downloadFile(
+                finvoiceUrl(bookId, id),
+                `lasku-${olemassa?.sarja ?? "MY"}${olemassa?.tunniste ?? id}.xml`
+              )}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-kitsas-600 transition-colors"
             >
               <Download className="w-4 h-4" />
               FinVoice XML
-            </a>
+            </button>
           </div>
         )}
       </div>
@@ -255,39 +229,17 @@ export function LaskuLomake() {
           {/* Basic fields */}
           <div className="bg-white border rounded-lg p-4 grid grid-cols-2 gap-4">
             {/* Customer */}
-            <div className="col-span-2 relative">
+            <div className="col-span-2">
               <label className="block text-xs font-medium text-gray-600 mb-1">
                 Customer
               </label>
-              <input
-                type="text"
-                value={kumppaniHaku || watch("kumppaniNimi")}
-                onChange={(e) => setKumppaniHaku(e.target.value)}
+              <KumppaniHaku
+                value={kumppaniIdStr ? parseInt(kumppaniIdStr, 10) : undefined}
+                arvoNimi={olemassa?.kumppaniNimi ?? undefined}
+                onChange={(kumpId) => setValue("kumppaniId", String(kumpId))}
                 placeholder="Search customer..."
-                className="w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500"
+                endpoint="asiakkaat"
               />
-              {showKumppani && kumppaniTulokset.length > 0 && (
-                <div className="absolute z-20 left-0 right-0 top-full bg-white border rounded shadow-md mt-0.5 max-h-40 overflow-auto">
-                  {kumppaniTulokset.map((k) => (
-                    <button
-                      key={k.id}
-                      type="button"
-                      onClick={() => {
-                        setValue("kumppaniId", String(k.id));
-                        setValue("kumppaniNimi", k.nimi);
-                        setKumppaniHaku(k.nimi);
-                        setShowKumppani(false);
-                      }}
-                      className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50"
-                    >
-                      {k.nimi}
-                      {k.alvtunnus && (
-                        <span className="ml-2 text-xs text-gray-400">{k.alvtunnus}</span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
               <input type="hidden" {...register("kumppaniId")} />
             </div>
 

@@ -5,13 +5,15 @@
 import type { FastifyPluginAsync } from "fastify";
 import { db } from "../db/client.js";
 import { kumppani, tosite } from "../db/schema.js";
-import { eq, inArray, sql } from "drizzle-orm";
-import { vaatiKirjautuminen } from "../auth/middleware.js";
+import { and, inArray, like, sql } from "drizzle-orm";
+import { vaatiKirjanpitoOikeus } from "../auth/middleware.js";
+import { Oikeus } from "@kitsas/domain";
 
 export const asiakkaatRoutes: FastifyPluginAsync = async (server) => {
+  const luku = await vaatiKirjanpitoOikeus(Oikeus.LASKU_SELAUS);
   server.get(
     "/asiakkaat",
-    { preHandler: vaatiKirjautuminen },
+    { preHandler: luku },
     async (request) => {
       const q = (request.query as { haku?: string }).haku;
       // Palauta kumppanit jotka esiintyvät myyntitositteissa
@@ -20,12 +22,16 @@ export const asiakkaatRoutes: FastifyPluginAsync = async (server) => {
         .from(tosite)
         .where(sql`${tosite.tyyppi} IN (1, 2, 3, 4)`); // myyntilaskutyypit
 
-      let kysely = db
+      return db
         .select()
         .from(kumppani)
-        .where(inArray(kumppani.id, subquery));
-
-      return kysely.orderBy(kumppani.nimi).limit(200);
+        .where(
+          q
+            ? and(inArray(kumppani.id, subquery), like(kumppani.nimi, `%${q}%`))
+            : inArray(kumppani.id, subquery)
+        )
+        .orderBy(kumppani.nimi)
+        .limit(200);
     }
   );
 };
