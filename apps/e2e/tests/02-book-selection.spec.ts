@@ -14,7 +14,7 @@ test.describe("Book Selection (AloitusSivu)", () => {
     const sivu = new AloitusSivu(page);
     await sivu.goto();
 
-    // Wait for the book list to load
+    // Wait for the book list to load (AloitusSivu renders books in a <ul>)
     await expect(page.getByRole("list")).toBeVisible();
     const items = await page.getByRole("listitem").count();
     expect(items).toBeGreaterThan(0);
@@ -24,8 +24,8 @@ test.describe("Book Selection (AloitusSivu)", () => {
     const sivu = new AloitusSivu(page);
     await sivu.goto();
 
-    // Click the first available book button
-    const firstBookButton = page.getByRole("button").first();
+    // Click the first book button (inside <main>, not the header "Log out" button)
+    const firstBookButton = page.locator("main").getByRole("button").first();
     await firstBookButton.click();
 
     // Should navigate to a book-scoped page
@@ -38,17 +38,18 @@ test.describe("Book Selection (AloitusSivu)", () => {
     const sivu = new AloitusSivu(page);
     await sivu.goto();
 
-    const firstBookButton = page.getByRole("button").first();
+    const firstBookButton = page.locator("main").getByRole("button").first();
     await firstBookButton.click();
     await page.waitForURL(/\/(kirjaus|selaus)/, { timeout: 15_000 });
 
     // Sidebar navigation should be present
     await expect(page.getByRole("navigation")).toBeVisible();
-    await expect(page.getByText("Journal entry")).toBeVisible();
+    await expect(page.getByRole("navigation").getByText("Journal entry")).toBeVisible();
   });
 
   test("unauthenticated access to / redirects to login", async ({ page }) => {
-    // Clear all state
+    // Navigate first so localStorage is accessible, then clear all state
+    await page.goto("/");
     await page.context().clearCookies();
     await page.evaluate(() => localStorage.clear());
     await page.goto("/");

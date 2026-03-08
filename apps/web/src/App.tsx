@@ -28,6 +28,7 @@ import { KumppaniSivu } from "./components/kumppanit/KumppaniSivu.js";
 import { TuotteetSivu } from "./components/tuotteet/TuotteetSivu.js";
 import { AdminSivu } from "./components/admin/AdminSivu.js";
 import { AdminShell } from "./components/shared/AdminShell.js";
+import { OstolaskutSivu } from "./components/ostolaskut/OstolaskutSivu.js";
 
 function SuojattuReitti() {
   const token = useAuthStore((s) => s.token);
@@ -122,6 +123,7 @@ export function App() {
           <Route path="/laskutus/uusi" element={<LaskuLomake />} />
           <Route path="/laskutus/:id" element={<LaskuLomake />} />
 
+          <Route path="/ostolaskut" element={<OstolaskutSivu />} />
           <Route path="/alv" element={<AlvSivu />} />
           <Route path="/raportti" element={<RaporttiSivu />} />
           <Route path="/arkisto" element={<ArkistoSivu />} />

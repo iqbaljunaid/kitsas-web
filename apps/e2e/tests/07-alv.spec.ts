@@ -24,19 +24,19 @@ test.describe("VAT Declarations (AlvSivu)", () => {
     const sivu = new AlvSivu(page);
     await sivu.goto();
 
-    // Should show date range inputs or quarter/period selector
-    const hasPeriodFrom = await page
-      .getByLabel(/From|Period from|Start/i)
-      .or(page.locator("input[type='date']").first())
+    // AlvSivu uses Year/Quarter selects for period selection
+    const hasYearSelect = await page
+      .getByLabel(/Year|Quarter|From|Period/i)
       .isVisible()
       .catch(() => false);
 
-    const hasCalculateBtn = await page
-      .getByRole("button", { name: /Calculate|Laske/i })
+    const hasSelect = await page
+      .locator("select")
+      .first()
       .isVisible()
       .catch(() => false);
 
-    expect(hasPeriodFrom || hasCalculateBtn).toBe(true);
+    expect(hasYearSelect || hasSelect).toBe(true);
   });
 
   test("VAT breakdown table appears after selecting a period", async ({

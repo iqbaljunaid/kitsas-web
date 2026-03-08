@@ -324,10 +324,12 @@ export function AdminSivu() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border-b flex">
+      <div role="tablist" className="bg-white border-b flex">
         {VALILEHDET.map((v) => (
           <button
             key={v.avain}
+            role="tab"
+            aria-selected={aktiivinen === v.avain}
             onClick={() => { setAktiivinen(v.avain); peruuta(); setPoistamisVirhe(null); }}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
               aktiivinen === v.avain
@@ -362,10 +364,11 @@ export function AdminSivu() {
               <form onSubmit={(e) => { void handleSave(e); }}>
                 <div className="grid grid-cols-2 gap-3 mb-3">
                   <div>
-                    <label className="block text-xs text-gray-500 mb-1">
+                    <label htmlFor="admin-email" className="block text-xs text-gray-500 mb-1">
                       Email <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="admin-email"
                       {...register("email", { required: true })}
                       type="email"
                       className={`w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500 ${

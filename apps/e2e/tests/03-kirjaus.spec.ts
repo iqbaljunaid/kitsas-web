@@ -68,8 +68,8 @@ test.describe("Journal Entry (KirjausSivu)", () => {
     await page.goto(`/kirjaus/${tositeId}`);
     await page.waitForLoadState("networkidle");
 
-    // The description should be pre-filled
-    await expect(page.getByText("E2E Test Voucher")).toBeVisible();
+    // The description should be pre-filled in the heading input
+    await expect(page.getByLabel("Heading")).toHaveValue("E2E Test Voucher");
   });
 
   test("back to browse link or sidebar navigation works", async ({ page }) => {

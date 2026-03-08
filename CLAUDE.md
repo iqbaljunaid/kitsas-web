@@ -64,7 +64,7 @@ Shared TypeScript types and pure logic used by both API and web:
 
 ### `apps/web` — `@kitsas/web`
 **React 19** SPA with:
-- **Routing**: `react-router-dom` v7 in `App.tsx`. Two guard components: `SuojattuReitti` (requires login) and `KirjanpitoReitti` (requires login + selected book). Active routes: `/kirjaus`, `/kirjaus/:id`, `/selaus`, `/kierto`, `/laskutus`, `/laskutus/uusi`, `/laskutus/:id`, `/raportti`, `/alv`.
+- **Routing**: `react-router-dom` v7 in `App.tsx`. Two guard components: `SuojattuReitti` (requires login) and `KirjanpitoReitti` (requires login + selected book). Active routes: `/kirjaus`, `/kirjaus/:id`, `/selaus`, `/kierto`, `/laskutus`, `/laskutus/uusi`, `/laskutus/:id`, `/ostolaskut`, `/raportti`, `/alv`.
 - **State**: Zustand stores in `src/stores/` — `authStore` (token + bookId), `kirjausStore` (voucher editor state), `kieliStore` (language, default `"en"`).
 - **Data fetching**: TanStack Query (`@tanstack/react-query`) with API client in `src/api/`. `client.ts` exposes `get`, `post`, `put`, `patch`, `del`, and `uploadFile` (multipart/form-data for attachments).
 - **UI**: Tailwind CSS + `lucide-react` icons, `clsx`/`tailwind-merge` for conditional classes, `@tanstack/react-table` for sortable/paginated tables.
@@ -85,6 +85,15 @@ Shared TypeScript types and pure logic used by both API and web:
 - `api/laskutus.ts` — hooks: `useMyyntilaskut`, `useMyyntilasku`, `useUusiLaskuMutation`, `usePaivitaLaskuMutation`, `useMuutaLaskunTilaMutation`, `useLahetaLaskuMutation`.
 - `services/viitenumero.ts` (API) — `laskeViitenumero(pohja)` computes Finnish creditor reference check digit; `formatoiViitenumero` formats with spaces.
 - `routes/myyntilasku.ts` (API) — full CRUD + FinVoice 3.0 XML builder + send placeholder; auto-assigns sequential `tunniste` and `viite` per series.
+
+#### Phase 15 components (complete)
+- `components/ostolaskut/OstolaskutSivu.tsx` — incoming invoice inbox; 3 tabs (Received/Drafts/All); Upload Invoice button triggers OCR; `OcrModal` for review; Eye → `/kirjaus/:id`, Trash → soft delete.
+- `components/ostolaskut/OcrModal.tsx` — OCR result review modal: `KumppaniHaku` (endpoint=toimittajat), invoice/due dates, reference, description, status radio (Received/Draft); single `POST /ostolaskut` multipart submit.
+- `api/ostolaskut.ts` — hooks: `useOstolaskut`, `useOstolasku`, `useUusiOstolaskuMutation`, `usePaivitaOstolaskuMutation`, `useMuutaOstolaskunTilaMutation`, `usePoistaOstolaskuMutation`, `useOcrMutation`.
+- `services/ocrPalvelu.ts` (API) — `suoritaOcr(buffer, mimetyyppi, tiedostoNimi)`: pdfjs-dist `getTextContent()` for PDFs (no canvas needed), Tesseract.js for JPEG/PNG; regex parsers for Finnish invoice fields (pvm, erapvm, summa, viite, ytunnus, alvProsentti, toimittaja).
+- `routes/ostolasku.ts` (API) — full CRUD for tyyppi=7 tositteet; `POST /ostolaskut` accepts multipart (data JSON + tiedosto file) and creates Tosite + S3 upload + Liite in one request; fixes old GET-only route bug.
+- `POST /tuonti/ocr` (API) — added to `routes/tuonti.ts`; accepts PDF/JPEG/PNG; 120s timeout; calls `ocrPalvelu.suoritaOcr`.
+- npm packages added to `@kitsas/api`: `tesseract.js`, `pdfjs-dist`, `canvas`.
 
 #### Phase 4 components (complete)
 - `components/raportit/RaporttiSivu.tsx` — report viewer; dropdown of all report types, date range, clickable account drill-down rows, CSV download button.

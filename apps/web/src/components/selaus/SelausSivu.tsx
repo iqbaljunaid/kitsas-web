@@ -216,10 +216,12 @@ export function SelausSivu() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border-b flex">
+      <div role="tablist" className="bg-white border-b flex">
         {VALILEHDET.map((v) => (
           <button
             key={v.avain}
+            role="tab"
+            aria-selected={aktiivinen === v.avain}
             onClick={() => handleValiTabVaihto(v.avain)}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
               aktiivinen === v.avain

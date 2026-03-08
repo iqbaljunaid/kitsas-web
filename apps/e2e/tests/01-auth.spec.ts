@@ -38,8 +38,9 @@ test.describe("Authentication", () => {
 
     // Should now be on the book selection page
     await expect(page).toHaveURL("/");
-    // Book list should appear
-    await expect(page.getByRole("list")).toBeVisible();
+    // AloitusSivu shows "Select ledger" heading and book buttons in main
+    await expect(page.getByRole("heading", { name: "Select ledger" })).toBeVisible();
+    await expect(page.locator("main button").first()).toBeVisible();
   });
 
   test("wrong password shows error message", async ({ page }) => {
@@ -81,9 +82,9 @@ test.describe("Authentication", () => {
     await loginPage.goto();
     await loginPage.loginAndWait(TEST_EMAIL, TEST_PASSWORD);
 
-    // Select the first book
-    const firstButton = page.getByRole("button").first();
-    await firstButton.click();
+    // Select the first book from main content (not header buttons like "Log out")
+    const firstBookButton = page.locator("main button").first();
+    await firstBookButton.click();
     await page.waitForURL(/\/(kirjaus|selaus)/, { timeout: 15_000 });
 
     // Log out using sidebar
@@ -98,16 +99,41 @@ test.describe("Authentication", () => {
   test("session restores from httpOnly cookie on page reload", async ({
     page,
   }) => {
-    // Log in via UI
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAndWait(TEST_EMAIL, TEST_PASSWORD);
+    // The production Docker API sets Secure on the refresh cookie, which
+    // browsers refuse over HTTP. We obtain the refresh token value via a
+    // direct API call (bypassing the browser), then inject it without the
+    // Secure flag into the browser context so it is sent on reload.
+    const { request: apiRequest } = await import("@playwright/test");
+    const apiCtx = await apiRequest.newContext({
+      baseURL: process.env["BASE_URL"] ?? "http://localhost:5173",
+    });
+    const loginResp = await apiCtx.post("/api/v1/auth/token", {
+      data: { email: TEST_EMAIL, salasana: TEST_PASSWORD },
+    });
+    const setCookieHeader = loginResp.headers()["set-cookie"] ?? "";
+    const refreshTokenMatch = setCookieHeader.match(/refreshToken=([^;]+)/);
+    await apiCtx.dispose();
 
-    // Reload the page — App.tsx should call /auth/refresh and restore
-    await page.reload();
+    // Inject the refresh token without Secure so it is usable over HTTP
+    if (refreshTokenMatch?.[1]) {
+      await page.context().addCookies([
+        {
+          name: "refreshToken",
+          value: refreshTokenMatch[1],
+          domain: "localhost",
+          path: "/api/v1/auth/refresh",
+          httpOnly: true,
+          secure: false, // allow over HTTP in test environment
+          sameSite: "Strict",
+        },
+      ]);
+    }
+
+    // Navigate to root — App.tsx should call /auth/refresh and restore session
+    await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // Should NOT redirect to login — stays on /
-    await expect(page).not.toHaveURL("/kirjaudu");
+    // Should NOT redirect to login — stays on / (or /kirjaus if book restored)
+    await expect(page).not.toHaveURL("/kirjaudu", { timeout: 10_000 });
   });
 });

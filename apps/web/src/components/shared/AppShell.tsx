@@ -9,8 +9,9 @@ import { useTulkki } from "../../i18n/useTulkki.js";
 const NAVIGAATIO = [
   { polku: "/kirjaus",   nimiAvain: "Kirjaus",   ikoni: "✏️" },
   { polku: "/selaus",    nimiAvain: "Selaus",    ikoni: "🔍" },
-  { polku: "/laskutus",  nimiAvain: "Laskutus",  ikoni: "📄" },
-  { polku: "/kumppanit", nimiAvain: "Kumppanit", ikoni: "🤝" },
+  { polku: "/laskutus",   nimiAvain: "Laskutus",   ikoni: "📄" },
+  { polku: "/ostolaskut", nimiAvain: "Ostolaskut", ikoni: "📥" },
+  { polku: "/kumppanit",  nimiAvain: "Kumppanit",  ikoni: "🤝" },
   { polku: "/tuotteet",  nimiAvain: "Tuotteet",  ikoni: "📦" },
   { polku: "/alv",       nimiAvain: "Alv",       ikoni: "🧾" },
   { polku: "/raportti",  nimiAvain: "Raportit",  ikoni: "📊" },

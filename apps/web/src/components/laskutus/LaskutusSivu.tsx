@@ -5,7 +5,7 @@
  * Toiminnot: uusi lasku, muokkaa, lähetä, lataa FinVoice
  */
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Plus, Download, Send, Eye, FileText } from "lucide-react";
 import {
   useMyyntilaskut,
@@ -134,20 +134,22 @@ export function LaskutusSivu() {
             {laskut ? `${laskut.length} invoice${laskut.length !== 1 ? "s" : ""}` : ""}
           </p>
         </div>
-        <button
-          onClick={() => void navigate("/laskutus/uusi")}
+        <Link
+          to="/laskutus/uusi"
           className="flex items-center gap-1.5 px-3 py-1.5 bg-kitsas-600 text-white text-sm rounded hover:bg-kitsas-700 transition-colors"
         >
           <Plus className="w-4 h-4" />
           New invoice
-        </button>
+        </Link>
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border-b flex">
+      <div role="tablist" className="bg-white border-b flex">
         {VALILEHDET.map((v) => (
           <button
             key={v.avain}
+            role="tab"
+            aria-selected={aktiivinen === v.avain}
             onClick={() => setAktiivinen(v.avain)}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
               aktiivinen === v.avain

@@ -60,6 +60,13 @@ export function KirjausSivu() {
   const tallenna = useTallennaTositeMutation();
   const tasapainossa = onkoTasapainossa(kirjausStore);
 
+  // Auto-initialize a new entry when navigating to /kirjaus without an ID
+  useEffect(() => {
+    if (!tositeId && !kirjausStore.tosite) {
+      kirjausStore.nollaa();
+    }
+  }, [tositeId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleTallenna = async () => {
     if (!kirjausStore.tosite) return;
     await tallenna.mutateAsync({

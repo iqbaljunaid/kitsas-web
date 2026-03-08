@@ -62,25 +62,26 @@ export function AloitusSivu() {
           <p className="text-gray-500">Loading ledgers...</p>
         )}
 
-        <div className="space-y-3">
+        <ul className="space-y-3">
           {kirjanpidot?.map((kp) => (
-            <button
-              key={kp.id}
-              onClick={() => valitseMutation.mutate(kp.id)}
-              disabled={valitseMutation.isPending}
-              className="w-full bg-white border rounded-lg px-4 py-4 text-left hover:border-kitsas-500 hover:shadow-sm transition-all"
-            >
-              <div className="font-medium text-gray-900">{kp.nimi}</div>
-              <div className="text-sm text-gray-500 mt-1">
-                {kp.tyyppi === "yritys"
-                  ? "Company"
-                  : kp.tyyppi === "yhdistys"
-                    ? "Association"
-                    : "Housing company"}
-              </div>
-            </button>
+            <li key={kp.id}>
+              <button
+                onClick={() => valitseMutation.mutate(kp.id)}
+                disabled={valitseMutation.isPending}
+                className="w-full bg-white border rounded-lg px-4 py-4 text-left hover:border-kitsas-500 hover:shadow-sm transition-all"
+              >
+                <div className="font-medium text-gray-900">{kp.nimi}</div>
+                <div className="text-sm text-gray-500 mt-1">
+                  {kp.tyyppi === "yritys"
+                    ? "Company"
+                    : kp.tyyppi === "yhdistys"
+                      ? "Association"
+                      : "Housing company"}
+                </div>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </main>
     </div>
   );

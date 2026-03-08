@@ -1,4 +1,32 @@
 {
+    "Ostolaskut": {
+        "sv": "Inköpsfakturor",
+        "en": "Purchase Invoices"
+    },
+    "Ostolasku": {
+        "sv": "Inköpsfaktura",
+        "en": "Purchase Invoice"
+    },
+    "Lataa lasku": {
+        "sv": "Ladda upp faktura",
+        "en": "Upload Invoice"
+    },
+    "OCR-tunnistus": {
+        "sv": "OCR-igenkänning",
+        "en": "OCR Recognition"
+    },
+    "Toimittaja": {
+        "sv": "Leverantör",
+        "en": "Supplier"
+    },
+    "Saapuneet": {
+        "sv": "Mottagna",
+        "en": "Received"
+    },
+    "Luonnokset": {
+        "sv": "Utkast",
+        "en": "Drafts"
+    },
     "suomi": {
         "sv": "finska",
         "en": "Finnish"

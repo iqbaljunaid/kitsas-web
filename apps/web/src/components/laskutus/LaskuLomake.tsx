@@ -248,10 +248,11 @@ export function LaskuLomake() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">
+              <label htmlFor="lasku-laskupvm" className="block text-xs font-medium text-gray-600 mb-1">
                 Invoice date
               </label>
               <input
+                id="lasku-laskupvm"
                 type="date"
                 {...register("laskupvm")}
                 className="w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500"
@@ -259,10 +260,11 @@ export function LaskuLomake() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">
+              <label htmlFor="lasku-erapvm" className="block text-xs font-medium text-gray-600 mb-1">
                 Due date
               </label>
               <input
+                id="lasku-erapvm"
                 type="date"
                 {...register("erapvm")}
                 className="w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500"

@@ -56,7 +56,7 @@ test.describe("Approval Workflow (KiertoSivu)", () => {
 
     // The voucher description should appear
     await expect(
-      page.getByText("Kierto Test Invoice")
+      page.getByText("Kierto Test Invoice").first()
     ).toBeVisible({ timeout: 5_000 });
   });
 

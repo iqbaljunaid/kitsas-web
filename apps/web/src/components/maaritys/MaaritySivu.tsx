@@ -81,10 +81,12 @@ export function MaaritySivu() {
 
       {/* Välilehdet */}
       <div className="bg-white border-b">
-        <div className="flex px-4">
+        <div role="tablist" className="flex px-4">
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              role="tab"
+              aria-selected={valilehti === tab.id}
               onClick={() => setValilehti(tab.id)}
               className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
                 valilehti === tab.id

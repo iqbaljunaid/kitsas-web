@@ -13,8 +13,9 @@ export function TositeOtsikko() {
     <div className="bg-white px-4 py-3 grid grid-cols-4 gap-4 border-b">
       {/* Päivämäärä */}
       <div>
-        <label className="block text-xs text-gray-500 mb-1">Date</label>
+        <label htmlFor="tosite-pvm" className="block text-xs text-gray-500 mb-1">Date</label>
         <input
+          id="tosite-pvm"
           type="date"
           value={tosite.pvm}
           onChange={(e) => paivitaKentta("pvm", e.target.value)}
@@ -24,8 +25,9 @@ export function TositeOtsikko() {
 
       {/* Otsikko */}
       <div className="col-span-2">
-        <label className="block text-xs text-gray-500 mb-1">Heading</label>
+        <label htmlFor="tosite-otsikko" className="block text-xs text-gray-500 mb-1">Heading</label>
         <input
+          id="tosite-otsikko"
           type="text"
           value={tosite.otsikko ?? ""}
           onChange={(e) => paivitaKentta("otsikko", e.target.value)}
@@ -36,8 +38,9 @@ export function TositeOtsikko() {
 
       {/* Sarja */}
       <div>
-        <label className="block text-xs text-gray-500 mb-1">Series</label>
+        <label htmlFor="tosite-sarja" className="block text-xs text-gray-500 mb-1">Series</label>
         <input
+          id="tosite-sarja"
           type="text"
           value={tosite.sarja ?? ""}
           onChange={(e) => paivitaKentta("sarja", e.target.value)}

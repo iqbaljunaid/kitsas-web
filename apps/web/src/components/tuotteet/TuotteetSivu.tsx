@@ -142,10 +142,11 @@ export function TuotteetSivu() {
           <form onSubmit={(e) => { void handleSave(e); }}>
             <div className="grid grid-cols-2 gap-3 mb-3 max-w-xl">
               <div className="col-span-2">
-                <label className="block text-xs text-gray-500 mb-1">
+                <label htmlFor="tuote-nimike" className="block text-xs text-gray-500 mb-1">
                   Name <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="tuote-nimike"
                   {...register("nimike", { required: true })}
                   className={`w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500 ${
                     errors.nimike ? "border-red-400" : ""

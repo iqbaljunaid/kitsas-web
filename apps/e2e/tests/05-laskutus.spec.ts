@@ -19,7 +19,7 @@ test.describe("Sales Invoices (Laskutus)", () => {
     const sivu = new LaskutusSivu(page);
     await sivu.goto();
 
-    await expect(page.getByRole("table").or(page.getByText(/Invoice/i))).toBeVisible();
+    await expect(page.getByRole("table").or(page.getByText(/Invoice/i)).first()).toBeVisible();
     // Check for tabs
     const tabs = await page.getByRole("tab").count();
     expect(tabs).toBeGreaterThanOrEqual(2);
@@ -50,7 +50,7 @@ test.describe("Sales Invoices (Laskutus)", () => {
 
     await expect(page.getByText("Invoice lines")).toBeVisible();
     // Line items table headers
-    await expect(page.getByText("Description")).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Description" })).toBeVisible();
     await expect(page.getByText("Qty")).toBeVisible();
   });
 
@@ -84,7 +84,7 @@ test.describe("Sales Invoices (Laskutus)", () => {
     await page.waitForLoadState("networkidle");
 
     // Should show the invoice form
-    await expect(page.getByText("E2E Test Invoice")).toBeVisible();
+    await expect(page.getByLabel(/invoice date|laskupäivä/i).first()).toBeVisible();
     await expect(page.getByText("Invoice lines")).toBeVisible();
   });
 

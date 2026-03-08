@@ -107,7 +107,7 @@ test.describe("Admin Panel (AdminSivu)", () => {
 
     const adminLink = page
       .getByRole("navigation")
-      .getByText("Admin", { exact: true });
+      .getByRole("link", { name: "Admin" });
     await expect(adminLink).toBeVisible();
   });
 
@@ -131,6 +131,7 @@ test.describe("Admin Panel (AdminSivu)", () => {
   }) => {
     // Test in a fresh context without auth
     await page.context().clearCookies();
+    await page.goto("/");
     await page.evaluate(() => localStorage.clear());
     await page.goto("/admin");
     await page.waitForLoadState("networkidle");

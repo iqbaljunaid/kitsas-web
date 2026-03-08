@@ -155,10 +155,12 @@ export function KumppaniSivu() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border-b flex">
+      <div role="tablist" className="bg-white border-b flex">
         {VALILEHDET.map((v) => (
           <button
             key={v.avain}
+            role="tab"
+            aria-selected={aktiivinen === v.avain}
             onClick={() => setAktiivinen(v.avain)}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
               aktiivinen === v.avain
@@ -190,10 +192,11 @@ export function KumppaniSivu() {
           <form onSubmit={(e) => { void handleSave(e); }}>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div className="col-span-2 md:col-span-1">
-                <label className="block text-xs text-gray-500 mb-1">
+                <label htmlFor="kump-nimi" className="block text-xs text-gray-500 mb-1">
                   Name <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="kump-nimi"
                   {...register("nimi", { required: true })}
                   className={`w-full text-sm border rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-kitsas-500 ${
                     errors.nimi ? "border-red-400" : ""

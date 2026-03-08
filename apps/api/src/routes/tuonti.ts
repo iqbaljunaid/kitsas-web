@@ -12,6 +12,7 @@ import {
   suoritaMigraatio,
   MigraatioVirhe,
 } from "../services/kitsasMigraatio.js";
+import { suoritaOcr } from "../services/ocrPalvelu.js";
 
 export const tuontiRoutes: FastifyPluginAsync = async (server) => {
   const auth = { preHandler: await vaatiKirjanpitoOikeus(Oikeus.TOSITE_MUOKKAUS) };
@@ -126,6 +127,39 @@ export const tuontiRoutes: FastifyPluginAsync = async (server) => {
       },
       tekstiPaloja: tekstiPalat.length,
     };
+  });
+
+  // POST /tuonti/ocr — PDF tai kuva → OCR-tunnistus laskukentille
+  server.post("/tuonti/ocr", auth, async (request, reply) => {
+    // Tesseract-alustus voi kestää → pidennetty timeout
+    reply.raw.setTimeout(120_000);
+
+    const data = await request.file();
+    if (!data) {
+      return reply.status(400).send({ virhe: "Tiedosto puuttuu" });
+    }
+
+    const sallitutTyypit = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/jpg",
+    ];
+    if (!sallitutTyypit.includes(data.mimetype)) {
+      data.file.resume();
+      return reply.status(422).send({
+        virhe: `Tuetut tiedostotyypit: PDF, JPEG, PNG. Saatu: ${data.mimetype}`,
+      });
+    }
+
+    const chunks: Buffer[] = [];
+    for await (const chunk of data.file) {
+      chunks.push(chunk as Buffer);
+    }
+    const buffer = Buffer.concat(chunks);
+
+    const ehdotus = await suoritaOcr(buffer, data.mimetype, data.filename);
+    return ehdotus;
   });
 
   // POST /tuonti/tiliote — pankkitiliote (TITO tai CSV)

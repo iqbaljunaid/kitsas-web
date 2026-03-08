@@ -87,7 +87,7 @@ test.describe("Products (TuotteetSivu)", () => {
     const sivu = new TuotteetSivu(page);
     await sivu.goto();
 
-    await expect(page.getByText("E2E Test Product")).toBeVisible({
+    await expect(page.getByText("E2E Test Product").first()).toBeVisible({
       timeout: 5_000,
     });
   });

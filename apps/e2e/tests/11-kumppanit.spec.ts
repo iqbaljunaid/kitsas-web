@@ -89,7 +89,7 @@ test.describe("Partners (KumppaniSivu)", () => {
     const sivu = new KumppaniSivu(page);
     await sivu.goto();
 
-    await expect(page.getByText("E2E Test Partner Co")).toBeVisible({
+    await expect(page.getByText("E2E Test Partner Co").first()).toBeVisible({
       timeout: 5_000,
     });
   });

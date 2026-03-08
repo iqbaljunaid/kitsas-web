@@ -39,6 +39,7 @@ export default defineConfig({
     // Global setup — logs in and saves auth state cookie + localStorage
     {
       name: "setup",
+      testDir: ".",          // search root e2e dir, not just ./tests
       testMatch: /global\.setup\.ts/,
     },
 

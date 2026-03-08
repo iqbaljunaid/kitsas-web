@@ -26,7 +26,7 @@ export async function setupPlugins(server: FastifyInstance): Promise<void> {
 
   // Rate limiting
   await server.register(rateLimit, {
-    max: 200,
+    max: Number(process.env["RATE_LIMIT_MAX"] ?? 2000),
     timeWindow: "1 minute",
   });
 
